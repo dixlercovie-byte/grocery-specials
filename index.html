@@ -1,0 +1,712 @@
+<title>Seven Mile Market vs. Market Maven MD — Specials Compared</title>
+<style>
+  @font-face {
+    font-family: "SysSerif";
+    src: local("Georgia"), local("Times New Roman");
+  }
+
+  :root {
+    --bg: #f2eee2;
+    --bg-raised: #ece5d3;
+    --ink: #262319;
+    --ink-soft: #5c5747;
+    --rule: #cfc4a6;
+    --rule-soft: #e2d9c2;
+    --sevenmile: #1f6e6b;
+    --sevenmile-bg: #e2efee;
+    --maven: #7a3350;
+    --maven-bg: #f3e3e9;
+    --gold: #a3701e;
+    --gold-bg: #f1e0bd;
+    --win: #3f6e3f;
+    --win-bg: #e0ead9;
+    --shadow: rgba(38, 35, 25, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1a15;
+      --bg-raised: #262319;
+      --ink: #ece6d6;
+      --ink-soft: #b5ac95;
+      --rule: #46402f;
+      --rule-soft: #322e22;
+      --sevenmile: #6fc7c2;
+      --sevenmile-bg: #1c3634;
+      --maven: #e39ab6;
+      --maven-bg: #3a2029;
+      --gold: #e0ac57;
+      --gold-bg: #3a2e14;
+      --win: #8fcb8a;
+      --win-bg: #223324;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1a15;
+    --bg-raised: #262319;
+    --ink: #ece6d6;
+    --ink-soft: #b5ac95;
+    --rule: #46402f;
+    --rule-soft: #322e22;
+    --sevenmile: #6fc7c2;
+    --sevenmile-bg: #1c3634;
+    --maven: #e39ab6;
+    --maven-bg: #3a2029;
+    --gold: #e0ac57;
+    --gold-bg: #3a2e14;
+    --win: #8fcb8a;
+    --win-bg: #223324;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f2eee2;
+    --bg-raised: #ece5d3;
+    --ink: #262319;
+    --ink-soft: #5c5747;
+    --rule: #cfc4a6;
+    --rule-soft: #e2d9c2;
+    --sevenmile: #1f6e6b;
+    --sevenmile-bg: #e2efee;
+    --maven: #7a3350;
+    --maven-bg: #f3e3e9;
+    --gold: #a3701e;
+    --gold-bg: #f1e0bd;
+    --win: #3f6e3f;
+    --win-bg: #e0ead9;
+    --shadow: rgba(38, 35, 25, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .num {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 3px double var(--rule);
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  h1 {
+    font-family: "SysSerif", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 .vs {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-weight: 400;
+    padding: 0 0.15em;
+  }
+  .dek {
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+  .asof {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .stale-banner {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    background: var(--gold-bg);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+  .stale-banner[hidden] { display: none; }
+  .stale-banner strong { font-weight: 700; }
+
+  /* ---------- Store legend / stat cards ---------- */
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+    margin-bottom: 2.25rem;
+  }
+  @media (max-width: 640px) { .legend { grid-template-columns: 1fr; } }
+  .store-card {
+    border-radius: 10px;
+    padding: 1.15rem 1.3rem;
+    border: 1px solid var(--rule-soft);
+    background: var(--bg-raised);
+    position: relative;
+    overflow: hidden;
+  }
+  .store-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+  }
+  .store-card.sm::before { background: var(--sevenmile); }
+  .store-card.mm::before { background: var(--maven); }
+  .store-name {
+    font-family: "SysSerif", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 0 0.15rem;
+  }
+  .store-card.sm .store-name { color: var(--sevenmile); }
+  .store-card.mm .store-name { color: var(--maven); }
+  .store-url { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.85rem; }
+  .store-url a { color: inherit; }
+  .refreshed { font-size: 0.72rem; color: var(--ink-soft); margin: 0.7rem 0 0; }
+  .refreshed.stale { color: var(--gold); font-weight: 600; }
+  .stat-row { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; }
+  .stat .n { font-size: 1.5rem; font-weight: 700; }
+  .stat .l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+
+  /* ---------- Section titles ---------- */
+  h2.section-title {
+    font-family: "SysSerif", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.3rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  h2.section-title .tag {
+    font-family: ui-monospace, monospace;
+    font-size: 0.7rem;
+    background: var(--gold-bg);
+    color: var(--gold);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+  .section-note { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 1rem; max-width: 68ch; }
+  section { margin-bottom: 2.75rem; }
+
+  /* ---------- Head to head ---------- */
+  .h2h-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .h2h-scroll { overflow-x: auto; border: 1px solid var(--rule-soft); border-radius: 10px; }
+  .h2h-table th {
+    text-align: left;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 2px solid var(--rule);
+    white-space: nowrap;
+  }
+  .h2h-table td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  .h2h-table tr:last-child td { border-bottom: none; }
+  .h2h-table tr:hover td { background: var(--bg-raised); }
+  .match-name { font-weight: 600; }
+  a.match-link { display: inline-block; color: inherit; text-decoration: none; border-bottom: 1px dotted var(--ink-soft); }
+  a.match-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  a.match-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .match-sub { color: var(--ink-soft); font-size: 0.82rem; }
+  .price-cell { white-space: nowrap; }
+  .price-cell .price { font-weight: 700; }
+  .price-cell .orig { color: var(--ink-soft); text-decoration: line-through; font-size: 0.85em; margin-left: 0.4em; }
+  .winner-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: var(--win-bg);
+    color: var(--win);
+    margin-top: 0.3rem;
+  }
+  .tie-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: var(--rule-soft);
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+  }
+
+  /* ---------- Browser (search + chips + columns) ---------- */
+  .browser-controls {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    align-items: center;
+  }
+  #search {
+    flex: 1 1 260px;
+    font-size: 0.98rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    background: var(--bg-raised);
+    color: var(--ink);
+  }
+  #search:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+  #sort-select {
+    font-size: 0.85rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    background: var(--bg-raised);
+    color: var(--ink);
+    flex: 0 0 auto;
+  }
+  #sort-select:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+  .chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .chip {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--bg-raised);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--ink); }
+  .chip.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .chip:focus-visible, .chip-clear:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .result-meta { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 0.9rem; }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  @media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
+
+  .col-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "SysSerif", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 2px solid var(--rule);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+  }
+  .col-head .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+  .col-head.sm { color: var(--sevenmile); }
+  .col-head.sm .dot { background: var(--sevenmile); }
+  .col-head.mm { color: var(--maven); }
+  .col-head.mm .dot { background: var(--maven); }
+
+  .card-list { display: flex; flex-direction: column; gap: 0.55rem; max-height: 640px; overflow-y: auto; padding-right: 0.3rem; }
+  .item-card {
+    border: 1px solid var(--rule-soft);
+    background: var(--bg-raised);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    align-items: baseline;
+    box-shadow: 0 1px 0 var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  a.item-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  a.item-card:hover .item-name { text-decoration: underline; }
+  a.item-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .item-info { min-width: 0; }
+  .item-name { font-weight: 600; font-size: 0.9rem; }
+  .item-cat { font-size: 0.75rem; color: var(--ink-soft); }
+  .item-price { text-align: right; white-space: nowrap; flex-shrink: 0; }
+  .item-price .sale { font-weight: 700; font-size: 0.98rem; }
+  .item-price .orig { color: var(--ink-soft); text-decoration: line-through; font-size: 0.78rem; display: block; }
+  .item-price .pct { display: block; font-size: 0.68rem; color: var(--gold); font-weight: 700; }
+  .empty-msg { color: var(--ink-soft); font-size: 0.88rem; padding: 1.2rem 0.4rem; text-align: center; }
+
+  mark {
+    background: var(--gold-bg);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 0.1em;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Baltimore &middot; Kosher Grocery Specials</div>
+    <h1>Seven Mile Market <span class="vs">vs.</span> Market Maven MD</h1>
+    <p class="dek">all the current sales on  items from both stores' online specials pages, pulled straight from their storefronts and laid side by side — search for what's on your list, or look at  the head‑to‑head list below to see who's cheaper on the same cut.</p>
+    <p class="asof" id="asof"></p>
+  </header>
+
+  <div id="stale-banner" class="stale-banner" hidden></div>
+
+  <div class="legend">
+    <div class="store-card sm">
+      <p class="store-name">Seven Mile Market</p>
+      <p class="store-url"><a href="https://www.shopsevenmilemarket.com/specials" target="_blank" rel="noopener">shopsevenmilemarket.com/specials</a></p>
+      <div class="stat-row">
+        <div class="stat"><span class="n num" id="sm-count">–</span><span class="l">specials</span></div>
+        <div class="stat"><span class="n num" id="sm-avg">–</span><span class="l">avg. discount</span></div>
+        <div class="stat"><span class="n num" id="sm-best">–</span><span class="l">deepest cut</span></div>
+      </div>
+      <p class="refreshed" id="sm-refreshed"></p>
+    </div>
+    <div class="store-card mm">
+      <p class="store-name">Market Maven MD</p>
+      <p class="store-url"><a href="https://marketmavenmd.com/Baltimore/category/specials" target="_blank" rel="noopener">marketmavenmd.com/Baltimore/specials</a></p>
+      <div class="stat-row">
+        <div class="stat"><span class="n num" id="mm-count">–</span><span class="l">specials</span></div>
+        <div class="stat"><span class="n num" id="mm-avg">–</span><span class="l">avg. discount</span></div>
+        <div class="stat"><span class="n num" id="mm-best">–</span><span class="l">deepest cut</span></div>
+      </div>
+      <p class="refreshed" id="mm-refreshed"></p>
+    </div>
+  </div>
+
+  <section id="h2h">
+    <h2 class="section-title">Head‑to‑head <span class="tag">
+same cut, both stores</span></h2>
+    <p class="section-note">Items both stores happen to have on sale right now that are genuinely the same product (or close enough — same cut of meat, same size pack). Everything else in this week's flyers is store-specific, so this is the shortlist of direct price shootouts.</p>
+    <div class="h2h-scroll">
+      <table class="h2h-table" id="h2h-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th class="sevenmile-col">Seven Mile Market</th>
+            <th class="maven-col">Market Maven MD</th>
+          </tr>
+        </thead>
+        <tbody id="h2h-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="browser">
+    <h2 class="section-title">Browse every special</h2>
+    <p class="section-note">Search once, see both flyers filter together. Try "chicken", "salmon", "yogurt", or a category chip.</p>
+    <div class="browser-controls">
+      <input id="search" type="text" placeholder="Search either store's specials…" autocomplete="off" />
+      <select id="sort-select" aria-label="Sort order">
+        <option value="default">Sort: as listed</option>
+        <option value="discount">Sort: biggest discount first</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="result-meta" id="result-meta"></p>
+    <div class="columns">
+      <div>
+        <div class="col-head sm"><span class="dot"></span> Seven Mile Market</div>
+        <div class="card-list" id="sm-list"></div>
+      </div>
+      <div>
+        <div class="col-head mm"><span class="dot"></span> Market Maven MD</div>
+        <div class="card-list" id="mm-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Prices captured directly from each store's public specials pages on the date noted above; both flyers rotate weekly, so double‑check anything time‑sensitive before you drive over. Weighable items are priced per lb; a few packaged items list price per pack. This page does the matching automatically for the "browse" view and by hand for the head‑to‑head shortlist — it's a shopping aid, not a receipt guarantee.
+  </footer>
+
+</div>
+
+<script>
+/* Per-store "last successfully refreshed" dates. A weekly refresh job updates
+   only the date(s) for stores whose fetch succeeded that run — if a fetch
+   fails, the previous data and date are left in place and a note is added
+   to FETCH_NOTES below so the page can flag it as stale. */
+const SM_REFRESHED = "July 28, 2026";
+const MM_REFRESHED = "July 28, 2026";
+const FETCH_NOTES = [];
+
+document.getElementById("asof").textContent = "Specials as last pulled from each store's own website.";
+document.getElementById("sm-refreshed").textContent = "Updated " + SM_REFRESHED;
+document.getElementById("mm-refreshed").textContent = "Updated " + MM_REFRESHED;
+
+if (FETCH_NOTES.length) {
+  const banner = document.getElementById("stale-banner");
+  banner.hidden = false;
+  banner.innerHTML = "<strong>Heads up —</strong> " + FETCH_NOTES.map(escapeNoteHTML).join(" ");
+  FETCH_NOTES.forEach(note => {
+    if (/seven mile/i.test(note)) document.getElementById("sm-refreshed").classList.add("stale");
+    if (/maven/i.test(note)) document.getElementById("mm-refreshed").classList.add("stale");
+  });
+}
+function escapeNoteHTML(s) {
+  return s.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+/* ---------------- Seven Mile Market data ---------------- */
+const sevenMileRaw = [{"name":"Large Nitrile Disposable Gloves 100PK","category":"Gloves","salePrice":4.99,"regularPrice":8.59,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $4.99","endDate":"2026-07-31T23:59:59.000Z","productId":4624896},{"name":"Nitrile Disposable Gloves, Size M","category":"Gloves","salePrice":4.99,"regularPrice":8.59,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $4.99","endDate":"2026-07-31T23:59:59.000Z","productId":4625173},{"name":"9\" / 7\" Teal Plates Combo","category":"Fancy Tableware","salePrice":6.99,"regularPrice":9.59,"unit":"ct","weight":24,"isWeighable":false,"description":"Only $6.99","endDate":"2026-07-31T23:59:59.000Z","productId":7989302},{"name":"9\" / 7\" Pink Plates Combo","category":"Fancy Tableware","salePrice":6.99,"regularPrice":9.59,"unit":"ct","weight":24,"isWeighable":false,"description":"Only $6.99","endDate":"2026-07-31T23:59:59.000Z","productId":7989301},{"name":"9\" / 7\" Pearl Plates Combo","category":"Fancy Tableware","salePrice":6.99,"regularPrice":9.59,"unit":"ct","weight":24,"isWeighable":false,"description":"Only $6.99","endDate":"2026-07-31T23:59:59.000Z","productId":8147579},{"name":"16 oz. Hot Coffee Print Cups","category":"Hot Drink Cups","salePrice":2.99,"regularPrice":3.59,"unit":"ct","weight":30,"isWeighable":false,"description":"Only $2.99","endDate":"2026-07-31T23:59:59.000Z","productId":7469652},{"name":"12 oz White Microwavable Plastic Soup Bowls","category":"Bowls","salePrice":2.99,"regularPrice":3.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $2.99","endDate":"2026-07-31T23:59:59.000Z","productId":6077084},{"name":"6\" White Plastic Microwaveable Plates","category":"Plates Small","salePrice":2.79,"regularPrice":3.19,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $2.79","endDate":"2026-07-31T23:59:59.000Z","productId":6091983},{"name":"9\" White Plastic Microwaveable Plates","category":"Plates Large","salePrice":5.49,"regularPrice":6.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $5.49","endDate":"2026-07-31T23:59:59.000Z","productId":6079854},{"name":"9\" x 13\" Half Size Shallow Ultra Heavy Duty Aluminum Pans","category":"Disposable Pans","salePrice":2.69,"regularPrice":2.99,"unit":"ct","weight":4,"isWeighable":false,"description":"Only $2.69","endDate":"2026-07-31T23:59:59.000Z","productId":4145267},{"name":"16 oz. Beverage Cups With Lids","category":"Plastic Cups","salePrice":6.99,"regularPrice":8.19,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $6.99","endDate":"2026-07-31T23:59:59.000Z","productId":4083301},{"name":"2 lb Loaf Pans","category":"Disposable Pans","salePrice":1.79,"regularPrice":2.19,"unit":"ct","weight":5,"isWeighable":false,"description":"Only $1.79","endDate":"2026-07-31T23:59:59.000Z","productId":1978750},{"name":"Heavy Duty 9\" x13\" Aluminum Pans","category":"Disposable Pans","salePrice":6.19,"regularPrice":7.49,"unit":"ct","weight":10,"isWeighable":false,"description":"Only $6.19","endDate":"2026-07-31T23:59:59.000Z","productId":1572452},{"name":"32 oz Deli Containers","category":"Plastic Containers","salePrice":4.29,"regularPrice":5.59,"unit":"ct","weight":15,"isWeighable":false,"description":"Only $4.29","endDate":"2026-07-31T23:59:59.000Z","productId":1540217},{"name":"16 oz Deli Containers with Lids","category":"Plastic Containers","salePrice":4.49,"regularPrice":5.59,"unit":"ct","weight":24,"isWeighable":false,"description":"Only $4.49","endDate":"2026-07-31T23:59:59.000Z","productId":1540221},{"name":"8 oz Plastic Deli Containers","category":"Plastic Containers","salePrice":3.99,"regularPrice":5.59,"unit":"ct","weight":24,"isWeighable":false,"description":"Only $3.99","endDate":"2026-07-31T23:59:59.000Z","productId":1540220},{"name":"2.25 lb. Pans With Lids Combo 10PK","category":"Disposable Pans","salePrice":5.49,"regularPrice":6.39,"unit":"ct","weight":10,"isWeighable":false,"description":"Only $5.49","endDate":"2026-07-31T23:59:59.000Z","productId":950230},{"name":"5 lb. Pans With Lids Combo, 4 Sets","category":"Disposable Pans","salePrice":4.29,"regularPrice":4.79,"unit":"ct","weight":4,"isWeighable":false,"description":"Only $4.29","endDate":"2026-07-31T23:59:59.000Z","productId":591411},{"name":"9\" x 13\" Deep Aluminum Pans 10 PK","category":"Disposable Pans","salePrice":5.49,"regularPrice":5.99,"unit":"ct","weight":10,"isWeighable":false,"description":"Only $5.49","endDate":"2026-07-31T23:59:59.000Z","productId":592474},{"name":"White Plastic Plates 9 Inch","category":"Plates Large","salePrice":6.49,"regularPrice":7.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $6.49","endDate":"2026-07-31T23:59:59.000Z","productId":227979},{"name":"White Plastic Plates 7 Inch","category":"Plates Small","salePrice":3.19,"regularPrice":4.79,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $3.19","endDate":"2026-07-31T23:59:59.000Z","productId":231805},{"name":"Trusted Care 2-Ply Tissues","category":"Tissues","salePrice":2.49,"regularPrice":3.29,"unit":"ct","weight":160,"isWeighable":false,"description":"Only $2.49","endDate":"2026-07-31T23:59:59.000Z","productId":5141053},{"name":"5 oz. White Plastic Microwaveable Bowls CASE","category":"Bulk Bowls","salePrice":21,"regularPrice":25,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $21","endDate":"2026-07-31T23:59:59.000Z","productId":8356799},{"name":"12 oz. Plastic Bowls Microwave Safe Bulk Pack","category":"Bulk Bowls","salePrice":23,"regularPrice":29.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $23","endDate":"2026-07-31T23:59:59.000Z","productId":6725911},{"name":"Case of 9\" White Plastic Microwavable Plates","category":"Bulk Plates","salePrice":21,"regularPrice":24.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $21","endDate":"2026-07-31T23:59:59.000Z","productId":5573798},{"name":"10 oz. Clear Round Tumblers Case 6pk/100ct","category":"Bulk Cups","salePrice":53,"regularPrice":69.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $53","endDate":"2026-07-31T23:59:59.000Z","productId":8242622},{"name":"Heavy Duty 9\" x 13\" Pans Case","category":"Bulk Pans","salePrice":59,"regularPrice":75,"unit":"ct","weight":10,"isWeighable":false,"description":"Only $59","endDate":"2026-07-31T23:59:59.000Z","productId":8340515},{"name":"9\" White Plastic Plates Case","category":"Bulk Plates","salePrice":25,"regularPrice":29.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $25","endDate":"2026-07-31T23:59:59.000Z","productId":3396093},{"name":"7\" White Plastic Plates Case","category":"Bulk Plates","salePrice":26,"regularPrice":36,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $26","endDate":"2026-07-31T23:59:59.000Z","productId":8356796},{"name":"12 oz. White Plastic Bowls Case","category":"Bulk Bowls","salePrice":27,"regularPrice":34.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $27","endDate":"2026-07-31T23:59:59.000Z","productId":3302663},{"name":"Premium Quality Beef Franks","category":"Hot Dogs & Sausages","salePrice":26.29,"regularPrice":34.19,"unit":"oz","weight":40,"isWeighable":false,"description":"Only $26.29","endDate":"2026-08-10T23:59:59.000Z","productId":678309},{"name":"Chicken Drumsticks & Thighs","category":"Chicken Drumstick, Thighs & Wings","salePrice":2.99,"regularPrice":3.99,"unit":"lb","weight":3,"isWeighable":true,"description":"Only $2.99/Lb","endDate":"2026-08-10T23:59:59.000Z","productId":930360},{"name":"Silver Tip Roast","category":"Roast Beef","salePrice":8.99,"regularPrice":13.99,"unit":"lb","weight":5,"isWeighable":true,"description":"Only $8.99/Lb","endDate":"2026-08-10T23:59:59.000Z","productId":2437947},{"name":"Shoulder Flank London Broil","category":"Roast Beef","salePrice":8.99,"regularPrice":14.99,"unit":"lb","weight":2,"isWeighable":true,"description":"Only $8.99/Lb","endDate":"2026-08-10T23:59:59.000Z","productId":6475510},{"name":"Fresh Ground Beef Family Pack","category":"Ground Beef & Patties","salePrice":6.99,"regularPrice":8.89,"unit":"lb","weight":3,"isWeighable":true,"description":"Only $6.99/Lb","endDate":"2026-08-10T23:59:59.000Z","productId":397694},{"name":"Beef Franks 20 ct.","category":"Hot Dogs & Sausages","salePrice":22.19,"regularPrice":25.99,"unit":"oz","weight":40,"isWeighable":false,"description":"Only $22.19","endDate":"2026-08-10T23:59:59.000Z","productId":3354038},{"name":"Family Pack Frozen Beef Patties 24 ct.","category":"Ground Beef & Patties","salePrice":42.99,"regularPrice":54.49,"unit":"lb","weight":6,"isWeighable":false,"description":"Only $42.99","endDate":"2026-08-10T23:59:59.000Z","productId":1043658},{"name":"Frozen Family Pack Boneless Chicken Thighs","category":"Chicken Drumstick, Thighs & Wings","salePrice":6.99,"regularPrice":8.99,"unit":"lb","weight":3,"isWeighable":true,"description":"Only $6.99/Lb","endDate":"2026-09-01T23:59:59.000Z","productId":679720},{"name":"White Knives","category":"Knives","salePrice":4.29,"regularPrice":5.29,"unit":"ct","weight":400,"isWeighable":false,"description":"Only $4.29","endDate":"2026-10-27T23:59:59.000Z","productId":219991},{"name":"White Forks","category":"Forks","salePrice":4.29,"regularPrice":5.29,"unit":"ct","weight":400,"isWeighable":false,"description":"Only $4.29","endDate":"2026-10-27T23:59:59.000Z","productId":235011},{"name":"White Soup Spoons","category":"Tablespoons","salePrice":4.29,"regularPrice":5.29,"unit":"ct","weight":400,"isWeighable":false,"description":"Only $4.29","endDate":"2026-10-27T23:59:59.000Z","productId":232413},{"name":"White Teaspoons","category":"Teaspoons","salePrice":4.29,"regularPrice":5.29,"unit":"ct","weight":400,"isWeighable":false,"description":"Only $4.29","endDate":"2026-10-27T23:59:59.000Z","productId":232112},{"name":"Dark Ground Chicken (Frozen)","category":"Ground Chicken & Patties","salePrice":6.99,"regularPrice":8.99,"unit":"lb","weight":1,"isWeighable":true,"description":"Only $6.99/Lb","endDate":"2026-09-01T23:59:59.000Z","productId":367732},{"name":"Arctic Dinnerware Set 32 ct","category":"Fancy Tableware","salePrice":10.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":7727030},{"name":"10\"/7\" Petal Plates Green/Gold 32 ct","category":"Fancy Tableware","salePrice":10.99,"regularPrice":15.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":7725760},{"name":"10\"/7\" Petal Plates Pink/Gold 32 ct","category":"Fancy Tableware","salePrice":10.99,"regularPrice":15.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":7726260},{"name":"10\"/7\" Petal Plates Blue/Gold 32 ct","category":"Fancy Tableware","salePrice":10.99,"regularPrice":15.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":7725759},{"name":"12 oz. Black Rays Hot Cups/Lids","category":"Hot Drink Cups","salePrice":4.99,"regularPrice":6.39,"unit":"ct","weight":28,"isWeighable":false,"description":"Only $4.99","endDate":"2026-08-25T23:59:59.000Z","productId":3263329},{"name":"9\" x 13\" Pans Family Pack 25ct","category":"Disposable Pans","salePrice":12.99,"regularPrice":15.59,"unit":"ct","weight":25,"isWeighable":false,"description":"Only $12.99","endDate":"2026-08-25T23:59:59.000Z","productId":8283143},{"name":"Clear Cutlery Combo Pack","category":"Cutlery Sets","salePrice":7.99,"regularPrice":9.29,"unit":"piece(s)","weight":240,"isWeighable":false,"description":"Only $7.99","endDate":"2026-08-25T23:59:59.000Z","productId":7259479},{"name":"10\" Square Pan Deep 2 ct","category":"Disposable Pans","salePrice":1.79,"regularPrice":1.99,"unit":"ct","weight":2,"isWeighable":false,"description":"Only $1.79","endDate":"2026-08-25T23:59:59.000Z","productId":5902049},{"name":"12 oz. Hot Cups","category":"Hot Drink Cups","salePrice":3.29,"regularPrice":4.19,"unit":"ct","weight":40,"isWeighable":false,"description":"Only $3.29","endDate":"2026-08-25T23:59:59.000Z","productId":6054291},{"name":"Ultra Heavy Duty 9\" x 13\" Pans Case","category":"Bulk Pans","salePrice":65,"regularPrice":78.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $65","endDate":"2026-08-25T23:59:59.000Z","productId":7662856},{"name":"8\" Square Pans & Lids","category":"Disposable Pans","salePrice":3.49,"regularPrice":4.19,"unit":"set","weight":5,"isWeighable":false,"description":"Only $3.49","endDate":"2026-08-25T23:59:59.000Z","productId":2604485},{"name":"Value Pack 7 Oz. Plastic Cups","category":"Plastic Cups","salePrice":5.49,"regularPrice":6.99,"unit":"ct","weight":400,"isWeighable":false,"description":"Only $5.49","endDate":"2026-08-25T23:59:59.000Z","productId":4692792},{"name":"12 oz Ripple Hot Cups with Lids","category":"Hot Drink Cups","salePrice":12.99,"regularPrice":16.49,"unit":"ct","weight":50,"isWeighable":false,"description":"Only $12.99","endDate":"2026-08-25T23:59:59.000Z","productId":1120564},{"name":"16 oz Rippled Hot Cups Combo Pack","category":"Hot Drink Cups","salePrice":13.99,"regularPrice":17.49,"unit":"ct","weight":50,"isWeighable":false,"description":"Only $13.99","endDate":"2026-08-25T23:59:59.000Z","productId":1120565},{"name":"7 oz. Plastic Cups","category":"Plastic Cups","salePrice":1.49,"regularPrice":1.69,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $1.49","endDate":"2026-08-25T23:59:59.000Z","productId":1714208},{"name":"10 Oz. Clear Plastic Tumblers Cups","category":"Fancy Cups","salePrice":10.99,"regularPrice":12.19,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":2802769},{"name":"2.25lb Oblong Pans 10pk","category":"Disposable Pans","salePrice":2.69,"regularPrice":3.09,"unit":"ct","weight":10,"isWeighable":false,"description":"Only $2.69","endDate":"2026-08-25T23:59:59.000Z","productId":925953},{"name":"Parchment Paper 12\" x 50'","category":"Baking Paper","salePrice":3.19,"regularPrice":3.89,"unit":"sq ft","weight":50,"isWeighable":false,"description":"Only $3.19","endDate":"2026-08-25T23:59:59.000Z","productId":565827},{"name":"Table Covers 60\" X 160\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":8,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":235226},{"name":"Table Covers 60\" X 140\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":10,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":235224},{"name":"Table Covers 60\" X 120\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":12,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":235225},{"name":"Table Covers 60\" X 108\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":13,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":235223},{"name":"Table Covers 60\" X 90\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":16,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":304295},{"name":"Table Covers 60\" X 72\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":20,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":235221},{"name":"Table Covers 60\" X 54\"","category":"Tablecovers","salePrice":3.99,"regularPrice":4.49,"unit":"ct","weight":28,"isWeighable":false,"description":"Only $3.99","endDate":"2026-08-25T23:59:59.000Z","productId":235227},{"name":"Extra Large Vinyl Powder-Free Gloves","category":"Gloves","salePrice":3.19,"regularPrice":3.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $3.19","endDate":"2026-08-25T23:59:59.000Z","productId":288042},{"name":"Medium Vinyl Powder-Free Gloves","category":"Gloves","salePrice":3.19,"regularPrice":3.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $3.19","endDate":"2026-08-25T23:59:59.000Z","productId":234792},{"name":"Small Vinyl Powder-Free Gloves","category":"Gloves","salePrice":3.19,"regularPrice":3.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $3.19","endDate":"2026-08-25T23:59:59.000Z","productId":307763},{"name":"8\" Square Aluminum Pans 5PK","category":"Disposable Pans","salePrice":1.69,"regularPrice":1.99,"unit":"ct","weight":5,"isWeighable":false,"description":"Only $1.69","endDate":"2026-10-27T23:59:59.000Z","productId":177962},{"name":"Zip & Lock Extra Heavy 2 Gallon Challah Bags","category":"Storage bags","salePrice":2.19,"regularPrice":2.49,"unit":"ct","weight":15,"isWeighable":false,"description":"Only $2.19","endDate":"2026-08-25T23:59:59.000Z","productId":184771},{"name":"White Plastic Soup Bowls 12oz","category":"Bowls","salePrice":3.79,"regularPrice":4.39,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $3.79","endDate":"2026-08-25T23:59:59.000Z","productId":220000},{"name":"Sandwich Bags","category":"Sandwich Bags","salePrice":2.09,"regularPrice":2.39,"unit":"ct","weight":200,"isWeighable":false,"description":"Only $2.09","endDate":"2026-10-27T23:59:59.000Z","productId":299550},{"name":"Exodus Beef Jerky Spicy","category":"Jerky & Dried Meat","salePrice":5.99,"regularPrice":10.49,"unit":"oz","weight":2,"isWeighable":false,"description":"Only $5.99","endDate":"2026-12-31T23:59:59.000Z","productId":2546789},{"name":"Exodus Beef Jerky Original","category":"Jerky & Dried Meat","salePrice":5.99,"regularPrice":10.49,"unit":"oz","weight":2,"isWeighable":false,"description":"Only $5.99","endDate":"2026-12-31T23:59:59.000Z","productId":2518578},{"name":"Honey Nut Cheerios","category":"Honey Cereals","salePrice":6.59,"regularPrice":6.99,"unit":"oz","weight":27.5,"isWeighable":false,"description":"Only $6.59","endDate":"2026-12-29T23:59:59.000Z","productId":7208970},{"name":"Case of 9\" x 13\" Aluminum Pans","category":"Bulk Pans","salePrice":42,"regularPrice":54.99,"unit":"ct","weight":100,"isWeighable":false,"description":"Only $42","endDate":"2026-11-24T23:59:59.000Z","productId":676933},{"name":"Taster's Choice Instant Coffee House Blend KFP","category":"Instant Coffee","salePrice":15.99,"regularPrice":24.99,"unit":"oz","weight":7,"isWeighable":false,"description":"Only $15.99","endDate":"2026-11-30T23:59:59.000Z","productId":1087165},{"name":"10/7\" Spiralique Black Plates 32 ct","category":"Fancy Tableware","salePrice":9.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $9.99","endDate":"2026-11-24T23:59:59.000Z","productId":7726259},{"name":"10/7\" Spiralique Rose Plates 32 ct","category":"Fancy Tableware","salePrice":9.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $9.99","endDate":"2026-11-24T23:59:59.000Z","productId":7730531},{"name":"10/7\" Spiralique Green Plates 32 ct","category":"Fancy Tableware","salePrice":9.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $9.99","endDate":"2026-11-24T23:59:59.000Z","productId":7728140},{"name":"10/7\" Spiralique Clear Plates 32 ct","category":"Fancy Tableware","salePrice":9.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $9.99","endDate":"2026-11-24T23:59:59.000Z","productId":7728839},{"name":"Food Storage Bags Gallon","category":"Storage bags","salePrice":2.29,"regularPrice":2.49,"unit":"ct","weight":75,"isWeighable":false,"description":"Only $2.29","endDate":"2026-10-27T23:59:59.000Z","productId":234689},{"name":"Classic Franks","category":"Chicken & Turkey Sausages","salePrice":6.99,"regularPrice":7.99,"unit":"oz","weight":16,"isWeighable":false,"description":"Only $6.99","endDate":"2026-09-01T23:59:59.000Z","productId":232264},{"name":"Dry Rub Pastrami","category":"Beef Pastrami","salePrice":6.99,"regularPrice":7.99,"unit":"oz","weight":6,"isWeighable":false,"description":"Only $6.99","endDate":"2026-09-01T23:59:59.000Z","productId":3021369},{"name":"Beef Hot Dogs","category":"Hot Dogs & Sausages","salePrice":9.59,"regularPrice":14.19,"unit":"oz","weight":14,"isWeighable":false,"description":"Only $9.59","endDate":"2026-09-01T23:59:59.000Z","productId":232368},{"name":"Midget Beef Salami","category":"Salami","salePrice":10.59,"regularPrice":14.39,"unit":"oz","weight":14,"isWeighable":false,"description":"Only $10.59","endDate":"2026-09-01T23:59:59.000Z","productId":4978473},{"name":"Cocktail Beef Franks","category":"Spicy & Cocktail Sausages","salePrice":9.49,"regularPrice":11.49,"unit":"oz","weight":12,"isWeighable":false,"description":"Only $9.49","endDate":"2026-09-01T23:59:59.000Z","productId":181950},{"name":"2-Ply Tissues","category":"Tissues","salePrice":0.99,"regularPrice":1.09,"unit":"ct","weight":130,"isWeighable":false,"description":"Only $0.99","endDate":"2026-10-27T23:59:59.000Z","productId":8298515},{"name":"Tall Kitchen 13 Gallon Drawstring Bags","category":"Trash Bags","salePrice":6.69,"regularPrice":8.69,"unit":"ct","weight":40,"isWeighable":false,"description":"Only $6.69","endDate":"2026-08-25T23:59:59.000Z","productId":2555800},{"name":"Tall Kitchen 13 Gallon White Drawstring Bags","category":"Trash Bags","salePrice":6.69,"regularPrice":8.69,"unit":"ct","weight":40,"isWeighable":false,"description":"Only $6.69","endDate":"2026-08-25T23:59:59.000Z","productId":2598033},{"name":"Organic Hammered Pink/Gold Plate Combo","category":"Fancy Tableware","salePrice":10.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":6073004},{"name":"Organic Hammered Blue/Gold Plate Combo","category":"Fancy Tableware","salePrice":10.99,"regularPrice":14.99,"unit":"ct","weight":32,"isWeighable":false,"description":"Only $10.99","endDate":"2026-08-25T23:59:59.000Z","productId":5872548},{"name":"Teriyaki Salmon Family Pack","category":"Ready to Bake Fish","salePrice":49.99,"regularPrice":59.99,"unit":"piece(s)","weight":6,"isWeighable":false,"description":"Only $49.99","endDate":"2027-06-26T23:59:59.000Z","productId":8349672},{"name":"Morrocan Salmon Family Pack","category":"Ready to Bake Fish","salePrice":49.99,"regularPrice":59.99,"unit":"piece(s)","weight":6,"isWeighable":false,"description":"Only $49.99","endDate":"2027-06-26T23:59:59.000Z","productId":8349671},{"name":"Teriyaki Salmon","category":"Ready to Bake Fish","salePrice":18.99,"regularPrice":19.99,"unit":"lb","weight":0.5,"isWeighable":true,"description":"Only $18.99/Lb","endDate":"2027-06-26T23:59:59.000Z","productId":8349670},{"name":"Moroccan Salmon","category":"Ready to Bake Fish","salePrice":18.99,"regularPrice":19.99,"unit":"lb","weight":0.5,"isWeighable":true,"description":"Only $18.99/Lb","endDate":"2027-06-26T23:59:59.000Z","productId":8349669},{"name":"6.3″/8.6″ Green Plates Combo","category":"Fancy Tableware","salePrice":4.99,"regularPrice":8.39,"unit":"ct","weight":24,"isWeighable":false,"description":"Only $4.99","endDate":"2026-08-25T23:59:59.000Z","productId":8180825},{"name":"13 Gallon Tall Drawstring Kitchen Bags","category":"Trash Bags","salePrice":18.99,"regularPrice":19.99,"unit":"ct","weight":200,"isWeighable":false,"description":"Only $18.99","endDate":"2026-08-25T23:59:59.000Z","productId":7727217},{"name":"Tea Lights","category":"Tea Lights","salePrice":3.49,"regularPrice":3.89,"unit":"ct","weight":50,"isWeighable":false,"description":"Only $3.49","endDate":"2026-07-28T23:59:59.000Z","productId":605682},{"name":"3 lb. Loaf Aluminum Pans","category":"Disposable Pans","salePrice":2.19,"regularPrice":2.79,"unit":"ct","weight":4,"isWeighable":false,"description":"Only $2.19","endDate":"2026-08-25T23:59:59.000Z","productId":1978752}];
+
+/* ---------------- Market Maven MD data (2 pages) ---------------- */
+const mavenPage1 = [{"id":51170,"name":"Wacky Mac Macaroni & Cheese, 5.5 Oz","category":"Pasta & Noodles","price":"$1.69","priceNum":1.69,"orig":"$1.99"},{"id":202834,"name":"Glick's Cholent Mix, 16 Oz","category":"Beans & Lentils","price":"$1.39","priceNum":1.39,"orig":"$1.99"},{"id":251360,"name":"Corned Beef - Apple Roast (Mock Tender)","category":"Oven Ready","price":"$8.69 / lb","priceNum":8.69,"orig":"$11.49 / lb"},{"id":41249,"name":"Breakstone's 2% Milkfat Low Fat Cottage Cheese, 16 Oz","category":"Cottage & Ricotta","price":"$2.99","priceNum":2.99,"orig":"$4.40"},{"id":253125,"name":"Corn On The Cob Bi-Color, 3 PK","category":"Corn","price":"$2.99 / each","priceNum":2.99,"orig":"$4.49"},{"id":253005,"name":"Checked Red Cabbage, 16 Oz","category":"Checked & Washed","price":"$4.99","priceNum":4.99,"orig":"$5.99"},{"id":253032,"name":"Checked Cauliflower,  22Oz","category":"Checked & Washed","price":"$8.99 / each","priceNum":8.99,"orig":"$10.99"},{"id":253074,"name":"Corn On The Cob White, 3PK","category":"Corn","price":"$2.99 / each","priceNum":2.99,"orig":"$4.49"},{"id":264196,"name":"Simply Fruit Punch Juice Drink, 52 Oz","category":"Refrigerated Juices & Drinks","price":"$2.99","priceNum":2.99,"orig":"$3.69"},{"id":215783,"name":"Starbucks Iced Coffee Blonde Roast Unsweetened, 48 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$7.00"},{"id":253004,"name":"Cubed Butternut Squash, 18 OZ","category":"Cut Vegetables","price":"$5.49 / each","priceNum":5.49,"orig":"$6.49"},{"id":274045,"name":"Mamamia Mini Cucumber","category":"Cucumber","price":"$2.99 / each","priceNum":2.99,"orig":"$3.99"},{"id":286367,"name":"Glicks Pearl Barley, 16 Oz","category":"Grains","price":"$0.89","priceNum":0.89,"orig":"$1.70"},{"id":44414,"name":"Land O Lakes Half And Half Rich & Creamy, 32 Oz","category":"Milk","price":"$3.49","priceNum":3.49,"orig":"$4.20"},{"id":38684,"name":"J&J Yogurt Lowfat Coffee 1.5% Milk Fat, 7 Oz","category":"Yogurt","price":"$1.29","priceNum":1.29,"orig":"$1.69"},{"id":45633,"name":"Glick's High Gluten Flour, 5 Lbs","category":"Flour","price":"$3.29","priceNum":3.29,"orig":"$5.29"},{"id":251505,"name":"Fresh Cut Canadian Salmon Fillet Family Pack- Fresh Cut","category":"Fresh Fish","price":"$12.99 / lb","priceNum":12.99,"orig":"$16.99 / lb"},{"id":251825,"name":"Peppers Orange Holland","category":"Pepper","price":"$1.69 / lb","priceNum":1.69,"orig":"$2.99 / lb"},{"id":319293,"name":"Russet Potatoes","category":"Potato","price":"$2.99 / lb","priceNum":2.99,"orig":"$5.99 / lb"},{"id":201030,"name":"El Mexicano Yogurt Pina Colada, 7 Oz","category":"Yogurt","price":"$0.99","priceNum":0.99,"orig":"$1.75"},{"id":320288,"name":"Tasteful Select Organic Honey Gold Bite Size Potato","category":"Produce","price":"$3.99","priceNum":3.99,"orig":"$5.49"},{"id":321229,"name":"Fresh  Express Iceberg Garden","category":"Produce","price":"$4.99","priceNum":4.99,"orig":"$6.49"},{"id":52112,"name":"Absolutely Gluten Free Flatbread Original, 5.29 Oz","category":"Crackers & Flatbread","price":"$3.90","priceNum":3.9,"orig":"$5.70"},{"id":53094,"name":"Osem Bissli Falafel Family Pack, 12 Snack, 14.8 Oz","category":"Snacks","price":"$7.99","priceNum":7.99,"orig":"$9.99"},{"id":319604,"name":"Bowl &  Basket Black Eyed Peas, 16 Oz","category":"Grocery","price":"$1.99","priceNum":1.99,"orig":"$2.29"},{"id":323922,"name":"So Delicious So Dfelicious W/Choc, 5.3 Oz","category":"Frozen","price":"$1.49","priceNum":1.49,"orig":"$2.19"},{"id":319997,"name":"Bowl &  Basket Flour Burrito Tortilla, 25 Oz","category":"Grocery","price":"$1.99","priceNum":1.99,"orig":"$2.29"},{"id":319998,"name":"Bowl &  Basket Flour Soft Taco Tortilla Bowl& Bask, 26 Oz","category":"Grocery","price":"$1.99","priceNum":1.99,"orig":"$2.29"},{"id":319605,"name":"Bowl &  Basket Bowl & Basket Flour Wraps 8 Ct","category":"Grocery","price":"$2.99","priceNum":2.99,"orig":"$3.39"},{"id":294099,"name":"Beleaves Frozen Mini Cauliflower Florets","category":"Frozen Vegetables","price":"$6.49","priceNum":6.49,"orig":"$9.00"},{"id":289212,"name":"Royal Tuna Deluxe, 7.5 Oz","category":"Salads","price":"$3.49","priceNum":3.49,"orig":"$5.29"},{"id":272420,"name":"Golden Taste Spanish Eggplant, 7.5 Oz","category":"Eggplant","price":"$3.39","priceNum":3.39,"orig":"$4.99"},{"id":279754,"name":"Beleaf Cauliflower Florets, 24 Oz","category":"Frozen Vegetables","price":"$6.49","priceNum":6.49,"orig":"$7.89"},{"id":200059,"name":"Zevi's Gefilte Fish, 22 Oz","category":"Frozen Fish","price":"$7.99","priceNum":7.99,"orig":"$10.99"},{"id":215801,"name":"Aaron's Classic Frankfurters Made With Chicken & Beef, 12 Oz","category":"Deli Meat","price":"$4.99","priceNum":4.99,"orig":"$7.39"},{"id":272441,"name":"Shor Habor Classic Frankfurters, 13.5 Oz","category":"Meat","price":"$4.99","priceNum":4.99,"orig":"$7.39"},{"id":272537,"name":"Shor Habor Beef Salami, 12 Oz","category":"Meat","price":"$6.99","priceNum":6.99,"orig":"$9.19"},{"id":54032,"name":"Aaron's Variety Pack Turkey Breast, 12 Oz","category":"Cold Cuts","price":"$9.49","priceNum":9.49,"orig":"$10.49"},{"id":54034,"name":"Aaron's Beef Pastrami, 6 Oz","category":"Cold Cuts","price":"$6.99","priceNum":6.99,"orig":"$8.89"},{"id":54035,"name":"Shor Habor Sliced Smoked Beef Pastrami, 6 Oz","category":"Cold Cuts","price":"$6.99","priceNum":6.99,"orig":"$8.89"},{"id":45832,"name":"Ta'amti Malawach Pan Phyllo Bread, 6 Pieces, 32 Oz","category":"Frozen Dough","price":"$7.49","priceNum":7.49,"orig":"$8.50"},{"id":45835,"name":"Taamti Pizza Bourekas, 24.7 Oz","category":"Dairy","price":"$7.49","priceNum":7.49,"orig":"$8.50"},{"id":41242,"name":"Breakstone's Cottage Cheese Fat Free, 16 Oz","category":"Cottage & Ricotta","price":"$2.99","priceNum":2.99,"orig":"$4.45"},{"id":41243,"name":"Breakstone's 4% Milkfat Min. Cottage Cheese, 16 Oz","category":"Cottage & Ricotta","price":"$2.99","priceNum":2.99,"orig":"$4.45"},{"id":41244,"name":"Breakstone's 4% Milkfat Min. Cottage Cheese, 16 Oz","category":"Cottage & Ricotta","price":"$2.99","priceNum":2.99,"orig":"$4.40"},{"id":43970,"name":"Fresh & Frozen Passover Gefilte Fish, 20 Oz","category":"Frozen Fish","price":"$6.99","priceNum":6.99,"orig":"$7.79"},{"id":41250,"name":"Breakstone's 2% Milkfat Low Fat Cottage Cheese, 16 Oz","category":"Cottage & Ricotta","price":"$2.99","priceNum":2.99,"orig":"$4.29"},{"id":41387,"name":"Kemach Bunch 'O Krunch, 16 Oz","category":"Cereal & Breakfast","price":"$3.99","priceNum":3.99,"orig":"$5.39"},{"id":202791,"name":"Golden Taste Mild Jalapeno Dip, 7.5 Oz","category":"Dips & Spreads","price":"$3.39","priceNum":3.39,"orig":"$4.89"},{"id":202855,"name":"Golden Taste Tehina, 7.5 Oz","category":"Hummus & Tehina","price":"$3.39","priceNum":3.39,"orig":"$4.89"},{"id":207438,"name":"Golden Taste Nova Lox Salad, 7.5 Oz","category":"Fish Spreads & Salads","price":"$5.39","priceNum":5.39,"orig":"$7.39"},{"id":323507,"name":"Kitov Crunchy Corn Sticks","category":"Grocery","price":"$0.59","priceNum":0.59,"orig":"$0.75"},{"id":323576,"name":"Blooms Snackers 4Pk","category":"Crackers & Flatbread","price":"$3.59","priceNum":3.59,"orig":"$4.89"},{"id":323931,"name":"Angies Boomchickapop Cnnmn Churro, 6 Oz","category":"Grocery","price":"$3.75","priceNum":3.75,"orig":"$4.25"},{"id":321527,"name":"Maadanot Cheese Jaffa Burekas Ma'adanot, 1.32 Lb","category":"Bread & Baked Goods","price":"$4.99","priceNum":4.99,"orig":"$7.99"},{"id":322561,"name":"Bowl &  Basket Bowl & Basket  Zesty Itl Drsng, 16 Oz","category":"Grocery","price":"$2.09","priceNum":2.09,"orig":"$2.55"},{"id":323026,"name":"Post Cocoa Pebbles, 19.5 Oz","category":"Grocery","price":"$5.49","priceNum":5.49,"orig":"$7.99"},{"id":323058,"name":"Simply Grape Juice, 52 Oz","category":"Dairy","price":"$2.99","priceNum":2.99,"orig":"$3.69"},{"id":323466,"name":"Bowl &  Basket Srbb Ic Vanilla Choco, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":320279,"name":"Simply Strawberry Drink, 52 Oz","category":"Juices","price":"$2.99","priceNum":2.99,"orig":"$3.69"},{"id":320416,"name":"Shoprite B & B Coleslaw Blend","category":"Cabbage","price":"$1.69","priceNum":1.69,"orig":"$2.99"},{"id":320445,"name":"Fleischmann Margarine Sticks, 16 Oz","category":"Butter & Margarine","price":"$3.19","priceNum":3.19,"orig":"$3.79"},{"id":320771,"name":"Pompeian Avocado Oil Spray, 5 Oz","category":"Oil & Shortening","price":"$5.65","priceNum":5.65,"orig":"$7.95"},{"id":320962,"name":"Sungrow Retail Strawberries, 32 Oz","category":"Frozen Fruit","price":"$5.99","priceNum":5.99,"orig":"$7.49"},{"id":320963,"name":"Sungrown Retail Mango, 32 Oz","category":"Fruit Snack","price":"$5.99","priceNum":5.99,"orig":"$7.49"},{"id":208022,"name":"Tootsie Dots Original, 6.5 Oz","category":"Gummies","price":"$1.50","priceNum":1.5,"orig":"$1.99"},{"id":211738,"name":"California Del Cali Delight Rice Noodle Vermicelli, 8.8 Oz","category":"Pasta & Noodles","price":"$2.19","priceNum":2.19,"orig":"$2.50"},{"id":212244,"name":"California Del Cali Delight Rice Noodles Pad Thai, 14.1 Oz","category":"Pasta & Noodles","price":"$2.95","priceNum":2.95,"orig":"$3.40"},{"id":214943,"name":"Aaron's Beef Franks, 12 Oz","category":"Deli Meat","price":"$6.99","priceNum":6.99,"orig":"$9.49"},{"id":203230,"name":"Cafe Bustelo Espresso Instant Coffee, 7.05 Oz","category":"Coffee","price":"$10.15","priceNum":10.15,"orig":"$12.99"},{"id":207267,"name":"Meal Mart Chicken Nuggets, 64 Oz","category":"Meat","price":"$21.99","priceNum":21.99,"orig":"$27.99"},{"id":45454,"name":"Fleischmann's Active Dry Yeast, 3 Pack","category":"Yeast","price":"$1.59","priceNum":1.59,"orig":"$2.25"},{"id":45455,"name":"Fleischmann's Yeast, Rapid Rise, 3 Pk","category":"Yeast","price":"$1.59","priceNum":1.59,"orig":"$2.25"},{"id":45632,"name":"Glick's All Purpose Flour, 5 Lbs","category":"Flour","price":"$3.29","priceNum":3.29,"orig":"$5.29"},{"id":58998,"name":"Duncan Hines Cake Mix, Devil's Food, 15.25 Oz","category":"Mixes","price":"$2.49","priceNum":2.49,"orig":"$3.49"},{"id":62122,"name":"Golden Taste Home Style Sour Pickles, 28 Oz","category":"Pickles, Olives & Kraut","price":"$3.99","priceNum":3.99,"orig":"$4.49"},{"id":62971,"name":"Golden Taste Half Sour Pickles, 28 Oz","category":"Pickles, Olives & Kraut","price":"$3.99","priceNum":3.99,"orig":"$4.49"},{"id":198579,"name":"Starbucks Caramel Macchiato Ice Espresso Classic, 40 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$6.99"},{"id":198761,"name":"Starbucks Caffe Mocha, 40 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$6.99"},{"id":199322,"name":"Empire Classic Turkey","category":"Cold Cuts","price":"$10.99 / lb","priceNum":10.99,"orig":"$11.49 / lb"},{"id":199383,"name":"Starbucks Vanilla Latte, 40 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$6.99"},{"id":247655,"name":"Mehadrin Yo Smart Whole Milk Strawberry Yogurt, 3.5 Oz","category":"Yogurt","price":"$1.25","priceNum":1.25,"orig":"$1.39"},{"id":247656,"name":"Mehadrin Yo Smart Whole Milk Vanilla Yogurt, 3.5 Oz","category":"Yogurt","price":"$1.25","priceNum":1.25,"orig":"$1.49"},{"id":247976,"name":"Sushi Maven Sweet Chili No Sugar Added, 10.1 Oz","category":"Sushi Essentials","price":"$3.49","priceNum":3.49,"orig":"$3.99"},{"id":250077,"name":"Chicken Legs Family Pack","category":"Chicken","price":"$2.69 / lb","priceNum":2.69,"orig":"$3.79 / lb"},{"id":250402,"name":"Turkey London Broil","category":"Turkey","price":"$8.79 / lb","priceNum":8.79,"orig":"$10.49 / lb"},{"id":250484,"name":"Extra Fatty Beef Cubes for Cholent & Tallow","category":"Beef","price":"$6.79 / lb","priceNum":6.79,"orig":"$8.99 / lb"},{"id":250489,"name":"Club Steak, Natural Pasture","category":"Beef","price":"$12.99 / lb","priceNum":12.99,"orig":"$15.99 / lb"},{"id":250494,"name":"Delmonico Roast, Natural Pasture","category":"Beef","price":"$12.69 / lb","priceNum":12.69,"orig":"$15.99 / lb"},{"id":250538,"name":"Ground Shoulder - Super Lean, Natural Pasture","category":"Beef","price":"$9.99 / lb","priceNum":9.99,"orig":"$12.99 / lb"},{"id":250548,"name":"Marinated Chicken Drumsticks","category":"Oven Ready","price":"$2.99 / lb","priceNum":2.99,"orig":"$4.99 / lb"},{"id":250582,"name":"Boneless Osso Buco, Grain Finished","category":"Beef","price":"$10.69 / lb","priceNum":10.69,"orig":"$12.99 / lb"},{"id":250608,"name":"Butchers Cut London Broil, Grain Finished","category":"Beef","price":"$12.99 / lb","priceNum":12.99,"orig":"$15.99 / lb"},{"id":250631,"name":"Super Tender Beef Shish Kabob","category":"Oven Ready","price":"$17.49 / lb","priceNum":17.49,"orig":"$20.99 / lb"},{"id":250820,"name":"Marinated Turkey London Broil","category":"Oven Ready","price":"$8.99 / lb","priceNum":8.99,"orig":"$11.49 / lb"},{"id":250829,"name":"Marinated Turkey London Broil","category":"Oven Ready","price":"$8.99 / lb","priceNum":8.99,"orig":"$11.49 / lb"},{"id":250867,"name":"Lightly Seasoned Second Cut Brisket","category":"Beef","price":"$14.29 / lb","priceNum":14.29,"orig":"$16.99 / lb"},{"id":250923,"name":"Small Italian Baguette, 2 Pack","category":"Bread & Bagels","price":"$1.99","priceNum":1.99,"orig":"$2.99"},{"id":251095,"name":"Krazy Kamikaze Roll","category":"Tempura Rolls","price":"$12.99","priceNum":12.99,"orig":"$14.99"},{"id":251098,"name":"Onion Tempura Roll","category":"Classic Rolls","price":"$5.99","priceNum":5.99,"orig":"$6.99"},{"id":251109,"name":"Spicy Kani Roll","category":"Classic Rolls","price":"$7.49","priceNum":7.49,"orig":"$8.49"},{"id":251120,"name":"Sushi Sandwich","category":"Cooked Appetizers","price":"$12.99","priceNum":12.99,"orig":"$14.99"},{"id":251260,"name":"Turkey Pastrami","category":"Showcase","price":"$8.99 / lb","priceNum":8.99,"orig":"$12.99 / lb"},{"id":43627,"name":"Ocean Spray Whole Berry Cranberry Sauce, 14 Oz","category":"Canned Fruits","price":"$2.45","priceNum":2.45,"orig":"$3.15"},{"id":43628,"name":"Ocean Spray Jellied Cranberry Sauce, 14 Oz","category":"Canned Fruits","price":"$2.95","priceNum":2.95,"orig":"$3.39"},{"id":44369,"name":"Y&S Twizzlers Bits Cherry, 16 Oz","category":"Candy","price":"$4.79","priceNum":4.79,"orig":"$5.50"},{"id":44415,"name":"Land O Lakes Half and Half Fat Free Rich & Creamy, 32 Oz","category":"Milk","price":"$3.49","priceNum":3.49,"orig":"$4.50"},{"id":40686,"name":"Tofutti Milk Free Sour Cream Lite, 12 Oz","category":"Sour Cream","price":"$3.29","priceNum":3.29,"orig":"$3.89"},{"id":37003,"name":"Raskin's Original Sweet Gefilte Fish, 20 Oz","category":"Frozen Fish","price":"$9.99","priceNum":9.99,"orig":"$12.99"},{"id":38140,"name":"Gefen Pasta Sauce Classic Marinara, 26 Oz","category":"Tomato Sauce","price":"$3.09","priceNum":3.09,"orig":"$4.29"},{"id":38170,"name":"Gefen Cucumbers In Brine, 19 Oz, 18-25 Ct","category":"Canned Pickles","price":"$3.59","priceNum":3.59,"orig":"$5.29"},{"id":38680,"name":"J&J Yogurt 1.5% Milk Fat Low Fat Plain, 7 Oz","category":"Yogurt","price":"$1.29","priceNum":1.29,"orig":"$1.69"},{"id":38681,"name":"J&J Yogurt 1% Milk Fat Low Fat Strawberry, 7 Oz","category":"Yogurt","price":"$1.29","priceNum":1.29,"orig":"$1.69"},{"id":38682,"name":"J&J Yogurt Lowfat Blueberry 1% Milk Fat, 7 Oz","category":"Yogurt","price":"$1.29","priceNum":1.29,"orig":"$1.79"},{"id":38683,"name":"J&J 1.5% Milk Fat Yogurt Vanilla Lowfat, 7 Oz","category":"Yogurt","price":"$1.29","priceNum":1.29,"orig":"$1.69"},{"id":46096,"name":"Kikkoman Panko Crumbs, 8 Oz","category":"Crumbs","price":"$1.45","priceNum":1.45,"orig":"$2.39"},{"id":47939,"name":"Starbucks Iced Coffee Unsweetened, 48 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$7.00"},{"id":48403,"name":"Les Petites Fermieres Muenster Cheese Sliced, 6 Oz","category":"Cheese","price":"$3.29","priceNum":3.29,"orig":"$4.69"},{"id":50022,"name":"Of Tov Sesame Chicken Tenders, 16 Oz","category":"Meat","price":"$9.99","priceNum":9.99,"orig":"$12.99"},{"id":50743,"name":"Gefen Chunk Light Tuna In Water, 6 0z","category":"Canned Tuna","price":"$1.75","priceNum":1.75,"orig":"$2.35"}];
+
+const mavenPage2 = [{"id":54147,"name":"Post Honey Bunches Of Oats With Almonds, 18 Oz","category":"Cereal & Breakfast","price":"$5.49","priceNum":5.49,"orig":"$7.69"},{"id":58877,"name":"Starbucks Iced Coffee Lightly Sweetened, 48 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$6.99"},{"id":53123,"name":"Breyers Vanilla, Choc, Strawberry, 1.5 Quart","category":"Ice Cream","price":"$4.49","priceNum":4.49,"orig":"$5.99"},{"id":53124,"name":"Breyer's Ice Cream Cherry Vanilla","category":"Ice Cream","price":"$4.49","priceNum":4.49,"orig":"$5.99"},{"id":53131,"name":"Breyer's Ice Cream Cookies & Cream","category":"Ice Cream","price":"$4.49","priceNum":4.49,"orig":"$5.99"},{"id":54029,"name":"Aaron's Oven Roasted Turkey Breast, 4 Oz","category":"Cold Cuts","price":"$2.99","priceNum":2.99,"orig":"$4.19"},{"id":272629,"name":"Golden Taste Tomato Salad, 7.5 Oz","category":"Salads","price":"$3.19","priceNum":3.19,"orig":"$4.89"},{"id":273628,"name":"Baby Chicken Pargiyot Family Pack","category":"Chicken","price":"$6.99 / lb","priceNum":6.99,"orig":"$9.49 / lb"},{"id":253111,"name":"Veggie Kabob","category":"Cut Vegetables","price":"$4.99","priceNum":4.99,"orig":"$6.99"},{"id":265780,"name":"Shor Habor Beef Franks Gluten Free, 12 Oz","category":"Deli Meat","price":"$6.99","priceNum":6.99,"orig":"$9.49"},{"id":266327,"name":"Mehadrin Yo Smart Whole Milk Very Berry Yogurt, 3.5 Oz","category":"Yogurt","price":"$1.25","priceNum":1.25,"orig":"$1.49"},{"id":267312,"name":"Sprinkles Soft Sorbet Strawberry Mango, 9.5 Oz","category":"Ice Cream","price":"$3.99","priceNum":3.99,"orig":"$5.95"},{"id":267313,"name":"Sprinkles Ice Cream Sun Cup Coke N', 9.5 Oz","category":"Ice Cream","price":"$3.99","priceNum":3.99,"orig":"$5.95"},{"id":267314,"name":"Sprinkles Ice Cream Sun Cup Caramel, 9.5 Oz","category":"Ice Cream","price":"$3.99","priceNum":3.99,"orig":"$5.95"},{"id":267324,"name":"Sprinkles Ice Cream Sunday Cup Vanilla Chocolate, 9.5 Oz","category":"Ice Cream","price":"$3.99","priceNum":3.99,"orig":"$5.95"},{"id":215784,"name":"Starbucks Iced Coffee Dark Roast Unsweetened, 48 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$7.00"},{"id":251375,"name":"Pastrami - Apple Roast (Mock Tender)","category":"Oven Ready","price":"$8.99 / lb","priceNum":8.99,"orig":"$12.49 / lb"},{"id":251406,"name":"Breaded Chicken Cutlets - Dark Meat","category":"Oven Ready","price":"$8.49 / lb","priceNum":8.49,"orig":"$10.99 / lb"},{"id":252113,"name":"Watermelon Quarter Slice","category":"Melons","price":"$0.49 / lb","priceNum":0.49,"orig":"$1.39 / lb"},{"id":252958,"name":"Sliced Cantaloupe, 32 OZ","category":"Platters & Pre Cut Fruit","price":"$6.99 / each","priceNum":6.99,"orig":"$7.49"},{"id":251515,"name":"Breaded Fish Sticks - Frozen","category":"Fresh Fish","price":"$5.29 / lb","priceNum":5.29,"orig":"$5.99 / lb"},{"id":285133,"name":"High Breeze Far High Breeze Broccoli Florets, 24 Oz","category":"Frozen Vegetables","price":"$5.99","priceNum":5.99,"orig":"$7.99"},{"id":272423,"name":"Golden Taste Best Tomato Dip, 7.5 Oz","category":"Dips & Spreads","price":"$3.29","priceNum":3.29,"orig":"$4.29"},{"id":291833,"name":"Starbucks Van Swt Cream Iced Coffee, 48 Oz","category":"Cappuccino & Iced Coffee","price":"$6.29","priceNum":6.29,"orig":"$6.99"},{"id":292338,"name":"Starbucks Black Unsweet, 40 Oz","category":"Refrigerated Juices & Drinks","price":"$6.29","priceNum":6.29,"orig":"$6.99"},{"id":292490,"name":"Golden Taste Classic Hummus, 10 Oz","category":"Hummus & Tehina","price":"$2.99","priceNum":2.99,"orig":"$3.99"},{"id":293261,"name":"Kedem Tea Biscuits Choc Coated, 6.17 Oz","category":"Cookies","price":"$1.89","priceNum":1.89,"orig":"$2.70"},{"id":274127,"name":"Sprinkles Sprinkls Ice Cream Sun Cup Vanilla Caramel, 9.5 Oz","category":"Ice Cream","price":"$3.99","priceNum":3.99,"orig":"$5.95"},{"id":274400,"name":"Empire Smoked Turkey","category":"Cold Cuts","price":"$10.99 / lb","priceNum":10.99,"orig":"$11.49 / lb"},{"id":274405,"name":"SLICE BRISKET PASTRAMI","category":"Showcase","price":"$17.99 / lb","priceNum":17.99,"orig":"$21.99 / lb"},{"id":274521,"name":"Empire Turkey Pstrami","category":"Cold Cuts","price":"$10.99 / lb","priceNum":10.99,"orig":"$12.99 / lb"},{"id":274787,"name":"Simply Watermelon Juice Drink All Natural, 52 Oz","category":"Refrigerated Juices & Drinks","price":"$2.99","priceNum":2.99,"orig":"$3.69"},{"id":275600,"name":"Pardes Farms Mw Winter Blend, 12 Oz","category":"Frozen Vegetables","price":"$5.99","priceNum":5.99,"orig":"$7.49"},{"id":276935,"name":"Turkey London Broil Mexican Style","category":"Oven Ready","price":"$8.99 / lb","priceNum":8.99,"orig":"$11.49 / lb"},{"id":277277,"name":"FLUFFY SOURDOUGH BREAD- Sesame","category":"Bread & Bagels","price":"$8.99","priceNum":8.99,"orig":"$10.99"},{"id":278011,"name":"Authentic Beef Arayes","category":"Oven Ready","price":"$9.99 / lb","priceNum":9.99,"orig":"$11.99 / lb"},{"id":318228,"name":"Beleaf Beleaves Corn On Cob Supersweet, 21.17 Oz","category":"Frozen Vegetables","price":"$8.19","priceNum":8.19,"orig":"$10.19"},{"id":319167,"name":"Bowl& Basket Ziti Rigati #1","category":"Grocery","price":"$1.29","priceNum":1.29,"orig":"$1.49"},{"id":319179,"name":"Bowl& Basket Lasagna #125","category":"Pasta & Noodles","price":"$1.99","priceNum":1.99,"orig":"$2.39"},{"id":319182,"name":"Bowl& Basket Oven-Ready Lasagna","category":"Pasta & Noodles","price":"$1.79","priceNum":1.79,"orig":"$2.49"},{"id":319234,"name":"Bowl& Basket Crispy Rice","category":"Grocery","price":"$2.15","priceNum":2.15,"orig":"$2.49"},{"id":319369,"name":"Tree Ripe Grove Orange Juice","category":"Dairy","price":"$2.99","priceNum":2.99,"orig":"$3.99"},{"id":319370,"name":"Tree Ripe Grove Orange Juice No Pul","category":"Dairy","price":"$2.99","priceNum":2.99,"orig":"$3.85"},{"id":319744,"name":"Bowl &  Basket Bowl & Basket Chocolate Ice Cream, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":319745,"name":"Bowl &  Basket Bowl & Basket Ice Cream Buttr Pecan, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":319746,"name":"Bowl &  Basket Bowl & Basket Ice Cream Chi, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":319748,"name":"Bowl &  Basket Bowl & Basket Mint Choc Chip, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":319750,"name":"Bowl &  Basket Bowl & Bskt Ice Cream Neapolitan, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":319752,"name":"Bowl &  Basket Bowl & Bskt Ice Cream Vanilla Choc, 48 Oz","category":"Frozen","price":"$3.99","priceNum":3.99,"orig":"$5.45"},{"id":319753,"name":"Bowl &  Basket Bowl&Basket Ice Cream Choc Chip Dou, 48 Oz","category":"Dairy","price":"$3.99","priceNum":3.99,"orig":"$6.30"},{"id":319816,"name":"Bowl &  Basket Bowl & Basket Corn Flakes, 18 Oz","category":"Grocery","price":"$2.85","priceNum":2.85,"orig":"$3.29"},{"id":319994,"name":"Bowl &  Basket Bowl Basket Taco Shell 12Ct, 4.8 Oz","category":"Grocery","price":"$1.69","priceNum":1.69,"orig":"$1.99"},{"id":58900,"name":"Osem Bamba Strawberry Flavored Snack, 8 Pk","category":"Snacks","price":"$7.00","priceNum":7,"orig":"$9.99"},{"id":41385,"name":"Kemach Corn Flakes Cereal, 18 Oz","category":"Cereal & Breakfast","price":"$3.69","priceNum":3.69,"orig":"$4.79"},{"id":218448,"name":"Kemach Crisp Rice Cereal, 18 Oz","category":"Cereal & Breakfast","price":"$4.59","priceNum":4.59,"orig":"$5.99"},{"id":321346,"name":"Bowl &  Basket Bowl & Basket Flour Unbleached, 2 Lb","category":"Grocery","price":"$0.99","priceNum":0.99,"orig":"$1.59"},{"id":323984,"name":"Wannabeez Bell Peppers Mixed","category":"Produce","price":"$4.99","priceNum":4.99,"orig":"$6.99"},{"id":251438,"name":"Salmon Tails","category":"Fresh Fish","price":"$9.99 / lb","priceNum":9.99,"orig":"$10.99 / lb"},{"id":251442,"name":"Tuna Steak- Sushi Grade","category":"Fresh Fish","price":"$10.99 / lb","priceNum":10.99,"orig":"$18.99 / lb"},{"id":251546,"name":"Fresh Cut Skinless Canadian Salmon Cubes","category":"Fresh Fish","price":"$15.99 / lb","priceNum":15.99,"orig":"$18.99 / lb"},{"id":251548,"name":"Skinless & Trimmed Fresh Cut Canadian Salmon Fillet","category":"Fresh Fish","price":"$15.99 / lb","priceNum":15.99,"orig":"$18.99 / lb"},{"id":251568,"name":"Fresh Cut Canadian Salmon Fillet - Trimmed / Portions","category":"Fresh Fish","price":"$13.99 / lb","priceNum":13.99,"orig":"$17.99 / lb"},{"id":319641,"name":"Bowl &  Basket Pinto Beans, 15 Oz","category":"Grocery","price":"$0.99","priceNum":0.99,"orig":"$1.19"},{"id":279243,"name":"Tuna Steak","category":"Fresh Fish","price":"$10.99 / lb","priceNum":10.99,"orig":"$18.99 / lb"},{"id":44511,"name":"Tradition Instant Noodle Soup Imitation Chicken Flavor, 2.5 Oz","category":"Instant Meals","price":"$11.99","priceNum":11.99,"orig":"$1.29"}];
+
+const marketMavenRaw = mavenPage1.concat(mavenPage2);
+
+/* ---------------- Normalize into one shape ---------------- */
+function parseMavenNum(s) {
+  if (!s) return null;
+  const m = s.replace(/,/g, "").match(/([\d.]+)/);
+  return m ? parseFloat(m[1]) : null;
+}
+function mavenUnit(s) {
+  if (!s) return "";
+  if (/\/\s*lb/i.test(s)) return "lb";
+  if (/\/\s*each/i.test(s)) return "each";
+  return "";
+}
+
+const sevenMile = sevenMileRaw.map(p => ({
+  store: "sm",
+  name: p.name,
+  category: p.category.trim(),
+  sale: p.salePrice,
+  orig: p.regularPrice,
+  unit: p.isWeighable ? "lb" : (p.unit || ""),
+  endDate: p.endDate,
+  url: p.productId ? `https://www.shopsevenmilemarket.com/?catalogProduct=${p.productId}` : null
+}));
+
+const marketMaven = marketMavenRaw.map(p => ({
+  store: "mm",
+  name: p.name.replace(/\s+/g, " ").trim(),
+  category: p.category.trim(),
+  sale: p.priceNum,
+  orig: parseMavenNum(p.orig),
+  unit: mavenUnit(p.price),
+  endDate: null,
+  url: p.id ? `https://marketmavenmd.com/Baltimore/category/0/p/${p.id}/p` : null
+}));
+
+/* ---------------- Stats ---------------- */
+function pctOff(item) {
+  if (!item.orig || item.orig <= 0) return null;
+  return (1 - item.sale / item.orig) * 100;
+}
+function computeStats(list) {
+  const withPct = list.map(i => ({ ...i, pct: pctOff(i) })).filter(i => i.pct !== null && isFinite(i.pct));
+  const avg = withPct.reduce((a, b) => a + b.pct, 0) / withPct.length;
+  const best = withPct.reduce((a, b) => (b.pct > a.pct ? b : a), withPct[0]);
+  return { count: list.length, avg, best };
+}
+const smStats = computeStats(sevenMile);
+const mmStats = computeStats(marketMaven);
+
+document.getElementById("sm-count").textContent = smStats.count;
+document.getElementById("sm-avg").textContent = smStats.avg.toFixed(0) + "%";
+document.getElementById("sm-best").textContent = smStats.best.pct.toFixed(0) + "% off";
+document.getElementById("mm-count").textContent = mmStats.count;
+document.getElementById("mm-avg").textContent = mmStats.avg.toFixed(0) + "%";
+document.getElementById("mm-best").textContent = mmStats.best.pct.toFixed(0) + "% off";
+
+/* ---------------- Head-to-head curated matchups ---------------- */
+/* Hand-matched: both stores happen to have the same or near-identical
+   product on sale right now. Matched by cut/type, not just keyword. */
+const headToHead = [
+  { label: "Chicken drumsticks (family pack)", sub: "plain, per lb", sm: { name: "Chicken Drumsticks & Thighs", sale: 2.99, orig: 3.99, unit: "lb", url: "https://www.shopsevenmilemarket.com/?catalogProduct=930360" }, mm: { name: "Chicken Legs Family Pack", sale: 2.69, orig: 3.79, unit: "lb", url: "https://marketmavenmd.com/Baltimore/category/0/p/250077/p" } },
+  { label: "Chicken drumsticks, marinated", sub: "oven-ready, per lb", sm: null, mm: { name: "Marinated Chicken Drumsticks", sale: 2.99, orig: 4.99, unit: "lb", url: "https://marketmavenmd.com/Baltimore/category/0/p/250548/p" } },
+  { label: "Ground beef, family pack", sub: "per lb", sm: { name: "Fresh Ground Beef Family Pack", sale: 6.99, orig: 8.89, unit: "lb", url: "https://www.shopsevenmilemarket.com/?catalogProduct=397694" }, mm: { name: "Ground Shoulder – Super Lean, Natural Pasture", sale: 9.99, orig: 12.99, unit: "lb", url: "https://marketmavenmd.com/Baltimore/category/0/p/250538/p" } },
+  { label: "London broil", sub: "per lb", sm: { name: "Shoulder Flank London Broil", sale: 8.99, orig: 14.99, unit: "lb", url: "https://www.shopsevenmilemarket.com/?catalogProduct=6475510" }, mm: { name: "Butchers Cut London Broil, Grain Finished", sale: 12.99, orig: 15.99, unit: "lb", url: "https://marketmavenmd.com/Baltimore/category/0/p/250608/p" } },
+  { label: "Beef pastrami, sliced (6 oz)", sub: "packaged", sm: { name: "Dry Rub Pastrami", sale: 6.99, orig: 7.99, unit: "6 oz", url: "https://www.shopsevenmilemarket.com/?catalogProduct=3021369" }, mm: { name: "Aaron's Beef Pastrami, 6 Oz", sale: 6.99, orig: 8.89, unit: "6 oz", url: "https://marketmavenmd.com/Baltimore/category/0/p/54034/p" } },
+  { label: "Beef salami", sub: "per package", sm: { name: "Midget Beef Salami, 14 oz", sale: 10.59, orig: 14.39, unit: "14 oz", url: "https://www.shopsevenmilemarket.com/?catalogProduct=4978473" }, mm: { name: "Shor Habor Beef Salami, 12 Oz", sale: 6.99, orig: 9.19, unit: "12 oz", url: "https://marketmavenmd.com/Baltimore/category/0/p/272537/p" } },
+  { label: "Beef franks / hot dogs", sub: "12–14 oz pack", sm: { name: "Beef Hot Dogs, 14 oz", sale: 9.59, orig: 14.19, unit: "14 oz", url: "https://www.shopsevenmilemarket.com/?catalogProduct=232368" }, mm: { name: "Aaron's Beef Franks, 12 Oz", sale: 6.99, orig: 9.49, unit: "12 oz", url: "https://marketmavenmd.com/Baltimore/category/0/p/214943/p" } },
+  { label: "Frozen prepared salmon", sub: "marinated / seasoned, per lb", sm: { name: "Teriyaki or Moroccan Salmon", sale: 18.99, orig: 19.99, unit: "lb", url: "https://www.shopsevenmilemarket.com/?catalogProduct=8349670" }, mm: null },
+  { label: "Fresh salmon fillet", sub: "raw, per lb", sm: null, mm: { name: "Skinless & Trimmed Canadian Salmon Fillet", sale: 15.99, orig: 18.99, unit: "lb", url: "https://marketmavenmd.com/Baltimore/category/0/p/251548/p" } },
+  { label: "Turkey breast cold cuts", sub: "sliced deli", sm: null, mm: { name: "Aaron's Oven Roasted Turkey Breast, 4 Oz", sale: 2.99, orig: 4.19, unit: "4 oz", url: "https://marketmavenmd.com/Baltimore/category/0/p/54029/p" } },
+];
+
+function priceHTML(entry, isWinner) {
+  if (!entry) return '<span class="match-sub">not on sale here</span>';
+  const nameHTML = entry.url
+    ? `<a class="match-name match-link" href="${entry.url}" target="_blank" rel="noopener">${entry.name}</a>`
+    : `<div class="match-name">${entry.name}</div>`;
+  return `${nameHTML}
+    <div class="price-cell"><span class="price num">$${entry.sale.toFixed(2)}${entry.unit === "lb" ? "/lb" : ""}</span><span class="orig num">$${entry.orig.toFixed(2)}${entry.unit === "lb" ? "/lb" : ""}</span></div>
+    ${isWinner ? '<span class="winner-badge">Lower price</span>' : ""}`;
+}
+
+const h2hBody = document.getElementById("h2h-body");
+headToHead.forEach(row => {
+  const tr = document.createElement("tr");
+  let smWin = false, mmWin = false;
+  if (row.sm && row.mm) {
+    if (row.sm.sale < row.mm.sale) smWin = true;
+    else if (row.mm.sale < row.sm.sale) mmWin = true;
+  }
+  const tie = row.sm && row.mm && row.sm.sale === row.mm.sale;
+  tr.innerHTML = `
+    <td><div class="match-name">${row.label}</div><div class="match-sub">${row.sub}</div></td>
+    <td>${priceHTML(row.sm, smWin)}${tie ? '<span class="tie-badge">Tie</span>' : ""}</td>
+    <td>${priceHTML(row.mm, mmWin)}${tie ? '<span class="tie-badge">Tie</span>' : ""}</td>
+  `;
+  h2hBody.appendChild(tr);
+});
+
+/* ---------------- Browser: search + chips + two columns ---------------- */
+const CHIP_DEFS = [
+  { label: "All", test: () => true },
+  { label: "Meat & Poultry", test: c => /beef|chicken|turkey|meat|pastrami|salami|frank|sausage|cold cuts|deli meat|showcase|oven ready|jerky/i.test(c) },
+  { label: "Fish", test: c => /fish|salmon|tuna|sushi|gefilte/i.test(c) },
+  { label: "Dairy & Yogurt", test: c => /dairy|yogurt|milk|cheese|sour cream|butter/i.test(c) },
+  { label: "Produce", test: c => /produce|vegetable|fruit|corn|pepper|potato|cucumber|cabbage|cauliflower|melon|squash|eggplant/i.test(c) },
+  { label: "Frozen", test: c => /frozen/i.test(c) },
+  { label: "Bakery & Bread", test: c => /bread|bagel|bake|dough/i.test(c) },
+  { label: "Grocery & Pantry", test: c => /grocery|pasta|noodle|grain|bean|flour|yeast|sauce|pickle|dip|hummus|cereal|coffee|juice|drink|snack|candy|cookie|cracker|mix|canned|crumb/i.test(c) },
+  { label: "Household & Paper", test: c => /glove|plate|bowl|cup|pan|tissue|bag|cutlery|fork|knife|spoon|tablecover|napkin|trash|storage|tea light/i.test(c) },
+];
+
+const chipsEl = document.getElementById("chips");
+let activeChip = 0;
+CHIP_DEFS.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = c.label;
+  b.type = "button";
+  b.addEventListener("click", () => {
+    activeChip = i;
+    [...chipsEl.children].forEach(ch => ch.classList.remove("active"));
+    b.classList.add("active");
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+function highlight(text, q) {
+  if (!q) return escapeHTML(text);
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if (idx === -1) return escapeHTML(text);
+  return escapeHTML(text.slice(0, idx)) + "<mark>" + escapeHTML(text.slice(idx, idx + q.length)) + "</mark>" + escapeHTML(text.slice(idx + q.length));
+}
+
+function cardHTML(item, q) {
+  const pct = pctOff(item);
+  const tag = item.url ? "a" : "div";
+  const linkAttrs = item.url ? ` href="${escapeHTML(item.url)}" target="_blank" rel="noopener"` : "";
+  return `<${tag} class="item-card"${linkAttrs}>
+    <div class="item-info">
+      <div class="item-name">${highlight(item.name, q)}</div>
+      <div class="item-cat">${escapeHTML(item.category)}</div>
+    </div>
+    <div class="item-price">
+      <span class="sale num">$${item.sale.toFixed(2)}${item.unit === "lb" ? "/lb" : ""}</span>
+      ${item.orig ? `<span class="orig num">$${item.orig.toFixed(2)}${item.unit === "lb" ? "/lb" : ""}</span>` : ""}
+      ${pct !== null ? `<span class="pct">${pct.toFixed(0)}% off</span>` : ""}
+    </div>
+  </${tag}>`;
+}
+
+const searchEl = document.getElementById("search");
+const sortEl = document.getElementById("sort-select");
+const smListEl = document.getElementById("sm-list");
+const mmListEl = document.getElementById("mm-list");
+const metaEl = document.getElementById("result-meta");
+
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+  const chipTest = CHIP_DEFS[activeChip].test;
+  function matches(item) {
+    const chipOk = chipTest(item.category);
+    const qOk = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+    return chipOk && qOk;
+  }
+  let smMatches = sevenMile.filter(matches);
+  let mmMatches = marketMaven.filter(matches);
+
+  if (sortEl.value === "discount") {
+    const byDiscount = (a, b) => (pctOff(b) ?? -Infinity) - (pctOff(a) ?? -Infinity);
+    smMatches = smMatches.slice().sort(byDiscount);
+    mmMatches = mmMatches.slice().sort(byDiscount);
+  }
+
+  smListEl.innerHTML = smMatches.length
+    ? smMatches.map(i => cardHTML(i, q)).join("")
+    : '<div class="empty-msg">No matching specials at Seven Mile Market.</div>';
+  mmListEl.innerHTML = mmMatches.length
+    ? mmMatches.map(i => cardHTML(i, q)).join("")
+    : '<div class="empty-msg">No matching specials at Market Maven MD.</div>';
+
+  metaEl.textContent = `${smMatches.length} match${smMatches.length === 1 ? "" : "es"} at Seven Mile Market · ${mmMatches.length} match${mmMatches.length === 1 ? "" : "es"} at Market Maven MD`;
+}
+
+searchEl.addEventListener("input", render);
+sortEl.addEventListener("change", render);
+render();
+</script>
