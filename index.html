@@ -381,6 +381,66 @@
   .item-price .unit-price { display: block; font-size: 0.7rem; color: var(--ink-soft); margin-top: 0.1rem; }
   .empty-msg { color: var(--ink-soft); font-size: 0.88rem; padding: 1.2rem 0.4rem; text-align: center; }
 
+  .add-btn {
+    flex-shrink: 0;
+    align-self: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .add-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .add-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .item-card.added { border-color: var(--win); }
+  .item-card.added .add-btn { background: var(--win); border-color: var(--win); color: var(--bg); }
+
+  .mylist-totals { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+  .mylist-total {
+    flex: 1 1 200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border: 1px solid var(--rule-soft);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    background: var(--bg-raised);
+  }
+  .mylist-total.sm { border-left: 4px solid var(--sevenmile); }
+  .mylist-total.mm { border-left: 4px solid var(--maven); }
+  .mylist-total .store-name { font-weight: 600; font-size: 0.85rem; }
+  .mylist-total .total { font-size: 1.35rem; font-weight: 700; }
+  .mylist-winner { font-size: 0.88rem; color: var(--win); font-weight: 600; margin: 0 0 1rem; min-height: 1.2em; }
+  .mylist-items { display: flex; flex-direction: column; gap: 0.4rem; }
+  .mylist-empty { color: var(--ink-soft); font-size: 0.88rem; padding: 0.4rem 0; }
+  .mylist-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--rule-soft);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    font-size: 0.85rem;
+  }
+  .mylist-item .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; flex-shrink: 0; }
+  .mylist-item.sm .dot { background: var(--sevenmile); }
+  .mylist-item.mm .dot { background: var(--maven); }
+  .mylist-item .mi-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mylist-item .mi-price { font-weight: 600; flex-shrink: 0; }
+  .mylist-remove { background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 0.2rem; flex-shrink: 0; }
+  .mylist-remove:hover { color: var(--gold); }
+  .mylist-remove:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
   mark {
     background: var(--gold-bg);
     color: inherit;
@@ -435,6 +495,23 @@
         <div class="card-list" id="mm-list"></div>
       </div>
     </div>
+  </section>
+
+  <section id="mylist">
+    <h2 class="section-title">Your list <span class="tag" id="mylist-count">0 items</span></h2>
+    <p class="section-note">Click the + on any item above to add it here — build out what you actually need this week and see which store wins for that specific list, not just in general.</p>
+    <div class="mylist-totals">
+      <div class="mylist-total sm">
+        <span class="store-name">Seven Mile Market</span>
+        <span class="total num" id="mylist-sm-total">$0.00</span>
+      </div>
+      <div class="mylist-total mm">
+        <span class="store-name">Market Maven MD</span>
+        <span class="total num" id="mylist-mm-total">$0.00</span>
+      </div>
+    </div>
+    <p class="mylist-winner" id="mylist-winner"></p>
+    <div class="mylist-items" id="mylist-items"></div>
   </section>
 
   <div class="legend">
@@ -568,6 +645,7 @@ function unitPriceLabel(item) {
 
 const sevenMile = sevenMileRaw.map(p => ({
   store: "sm",
+  key: `sm::${p.name}`,
   name: p.name,
   category: p.category.trim(),
   sale: p.salePrice,
@@ -583,6 +661,7 @@ const marketMaven = marketMavenRaw.map(p => {
   const unit = mavenUnit(p.price);
   return {
     store: "mm",
+    key: `mm::${name}`,
     name,
     category: p.category.trim(),
     sale: p.priceNum,
@@ -697,12 +776,47 @@ function highlight(text, q) {
   return escapeHTML(text.slice(0, idx)) + "<mark>" + escapeHTML(text.slice(idx, idx + q.length)) + "</mark>" + escapeHTML(text.slice(idx + q.length));
 }
 
+/* ---------------- Your list (shopping list builder) ---------------- */
+const MYLIST_STORAGE_KEY = "groceryCompare.myList.v1";
+function loadMyList() {
+  try {
+    const raw = localStorage.getItem(MYLIST_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
+}
+function saveMyList() {
+  try { localStorage.setItem(MYLIST_STORAGE_KEY, JSON.stringify(myList)); } catch (e) {}
+}
+let myList = loadMyList();
+function isInList(key) { return myList.some(i => i.key === key); }
+function toggleMyList(key) {
+  const idx = myList.findIndex(i => i.key === key);
+  if (idx !== -1) {
+    myList.splice(idx, 1);
+  } else {
+    const item = sevenMile.find(i => i.key === key) || marketMaven.find(i => i.key === key);
+    if (!item) return;
+    myList.push({ key: item.key, store: item.store, name: item.name, sale: item.sale, unit: item.unit });
+  }
+  saveMyList();
+  render();
+  renderMyList();
+}
+function removeFromMyList(key) {
+  myList = myList.filter(i => i.key !== key);
+  saveMyList();
+  render();
+  renderMyList();
+}
+
 function cardHTML(item, q) {
   const pct = pctOff(item);
   const tag = item.url ? "a" : "div";
   const linkAttrs = item.url ? ` href="${escapeHTML(item.url)}" target="_blank" rel="noopener"` : "";
   const unitLabel = unitPriceLabel(item);
-  return `<${tag} class="item-card"${linkAttrs}>
+  const added = isInList(item.key);
+  return `<${tag} class="item-card${added ? " added" : ""}"${linkAttrs}>
     <div class="item-info">
       <div class="item-name">${highlight(item.name, q)}</div>
       <div class="item-cat">${escapeHTML(item.category)}</div>
@@ -713,6 +827,7 @@ function cardHTML(item, q) {
       ${pct !== null ? `<span class="pct">${pct.toFixed(0)}% off</span>` : ""}
       ${unitLabel ? `<span class="unit-price num">${unitLabel}</span>` : ""}
     </div>
+    <button type="button" class="add-btn" data-key="${escapeHTML(item.key)}" aria-label="${added ? "Remove from your list" : "Add to your list"}">${added ? "✓" : "+"}</button>
   </${tag}>`;
 }
 
@@ -751,5 +866,58 @@ function render() {
 
 searchEl.addEventListener("input", render);
 sortEl.addEventListener("change", render);
+
+function handleAddClick(e) {
+  const btn = e.target.closest(".add-btn");
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  toggleMyList(btn.dataset.key);
+}
+smListEl.addEventListener("click", handleAddClick);
+mmListEl.addEventListener("click", handleAddClick);
+
+/* ---------------- Your list rendering ---------------- */
+const mylistItemsEl = document.getElementById("mylist-items");
+const mylistCountEl = document.getElementById("mylist-count");
+const mylistSmTotalEl = document.getElementById("mylist-sm-total");
+const mylistMmTotalEl = document.getElementById("mylist-mm-total");
+const mylistWinnerEl = document.getElementById("mylist-winner");
+
+function renderMyList() {
+  const smItems = myList.filter(i => i.store === "sm");
+  const mmItems = myList.filter(i => i.store === "mm");
+  const smTotal = smItems.reduce((a, b) => a + b.sale, 0);
+  const mmTotal = mmItems.reduce((a, b) => a + b.sale, 0);
+
+  mylistSmTotalEl.textContent = "$" + smTotal.toFixed(2);
+  mylistMmTotalEl.textContent = "$" + mmTotal.toFixed(2);
+  mylistCountEl.textContent = myList.length + (myList.length === 1 ? " item" : " items");
+
+  if (smItems.length && mmItems.length && smTotal !== mmTotal) {
+    const cheaper = smTotal < mmTotal ? "Seven Mile Market" : "Market Maven MD";
+    const diff = Math.abs(smTotal - mmTotal);
+    mylistWinnerEl.textContent = `${cheaper} is cheaper for this list by $${diff.toFixed(2)}.`;
+  } else {
+    mylistWinnerEl.textContent = "";
+  }
+
+  mylistItemsEl.innerHTML = myList.length
+    ? myList.map(i => `
+      <div class="mylist-item ${i.store}">
+        <span class="dot"></span>
+        <span class="mi-name">${escapeHTML(i.name)}</span>
+        <span class="mi-price num">$${i.sale.toFixed(2)}${i.unit === "lb" ? "/lb" : ""}</span>
+        <button type="button" class="mylist-remove" data-key="${escapeHTML(i.key)}" aria-label="Remove ${escapeHTML(i.name)} from your list">×</button>
+      </div>`).join("")
+    : '<p class="mylist-empty">Nothing added yet — click the + on any item above to start building your list.</p>';
+}
+mylistItemsEl.addEventListener("click", e => {
+  const btn = e.target.closest(".mylist-remove");
+  if (!btn) return;
+  removeFromMyList(btn.dataset.key);
+});
+
 render();
+renderMyList();
 </script>
