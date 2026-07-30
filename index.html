@@ -404,6 +404,32 @@
   .item-card.added { border-color: var(--win); }
   .item-card.added .add-btn { background: var(--win); border-color: var(--win); color: var(--bg); }
 
+  .paste-list { margin-bottom: 1.5rem; }
+  .paste-label { display: block; font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
+  #paste-input {
+    width: 100%;
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+    background: var(--bg-raised);
+    color: var(--ink);
+    resize: vertical;
+    box-sizing: border-box;
+  }
+  #paste-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  #paste-results { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 1rem; }
+  .paste-group-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .paste-group-title .paste-count { font-weight: 400; color: var(--ink-soft); font-size: 0.78rem; }
+  .paste-group-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.5rem; }
   .mylist-totals { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
   .mylist-total {
     flex: 1 1 200px;
@@ -500,6 +526,13 @@
   <section id="mylist">
     <h2 class="section-title">Your list <span class="tag" id="mylist-count">0 items</span></h2>
     <p class="section-note">Click the + on any item above to add it here — build out what you actually need this week and see which store wins for that specific list, not just in general.</p>
+
+    <div class="paste-list">
+      <label for="paste-input" class="paste-label">Or paste a shopping list, one item per line — matches from both stores show up below as you type:</label>
+      <textarea id="paste-input" rows="3" placeholder="chicken drumsticks&#10;yogurt&#10;salmon"></textarea>
+      <div id="paste-results"></div>
+    </div>
+
     <div class="mylist-totals">
       <div class="mylist-total sm">
         <span class="store-name">Seven Mile Market</span>
@@ -800,14 +833,12 @@ function toggleMyList(key) {
     myList.push({ key: item.key, store: item.store, name: item.name, sale: item.sale, unit: item.unit });
   }
   saveMyList();
-  render();
-  renderMyList();
+  refreshAll();
 }
 function removeFromMyList(key) {
   myList = myList.filter(i => i.key !== key);
   saveMyList();
-  render();
-  renderMyList();
+  refreshAll();
 }
 
 function cardHTML(item, q) {
@@ -918,6 +949,50 @@ mylistItemsEl.addEventListener("click", e => {
   removeFromMyList(btn.dataset.key);
 });
 
-render();
-renderMyList();
+/* ---------------- Paste-a-list matcher ---------------- */
+const pasteInputEl = document.getElementById("paste-input");
+const pasteResultsEl = document.getElementById("paste-results");
+const MAX_MATCHES_PER_LINE = 8;
+
+function renderPasteResults() {
+  const lines = pasteInputEl.value.split("\n").map(s => s.trim()).filter(Boolean);
+  if (!lines.length) {
+    pasteResultsEl.innerHTML = "";
+    return;
+  }
+  const allItems = sevenMile.concat(marketMaven);
+  pasteResultsEl.innerHTML = lines.map(line => {
+    const q = line.toLowerCase();
+    const matches = allItems.filter(i => i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
+    matches.sort((a, b) => (pctOff(b) ?? -Infinity) - (pctOff(a) ?? -Infinity));
+    const shown = matches.slice(0, MAX_MATCHES_PER_LINE);
+    const cardsHTML = shown.length
+      ? `<div class="paste-group-cards">${shown.map(i => cardHTML(i, q)).join("")}</div>`
+      : '<p class="empty-msg">No matches — try a different word.</p>';
+    return `<div class="paste-group">
+      <h3 class="paste-group-title">"${escapeHTML(line)}" <span class="paste-count">${matches.length} match${matches.length === 1 ? "" : "es"}${matches.length > shown.length ? `, showing top ${shown.length}` : ""}</span></h3>
+      ${cardsHTML}
+    </div>`;
+  }).join("");
+}
+pasteResultsEl.addEventListener("click", e => {
+  const btn = e.target.closest(".add-btn");
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  toggleMyList(btn.dataset.key);
+});
+let pasteDebounce;
+pasteInputEl.addEventListener("input", () => {
+  clearTimeout(pasteDebounce);
+  pasteDebounce = setTimeout(renderPasteResults, 250);
+});
+
+function refreshAll() {
+  render();
+  renderMyList();
+  renderPasteResults();
+}
+
+refreshAll();
 </script>
