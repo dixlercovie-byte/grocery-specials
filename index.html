@@ -378,6 +378,7 @@
   .item-price .sale { font-weight: 700; font-size: 0.98rem; }
   .item-price .orig { color: var(--ink-soft); text-decoration: line-through; font-size: 0.78rem; display: block; }
   .item-price .pct { display: block; font-size: 0.68rem; color: var(--gold); font-weight: 700; }
+  .item-price .unit-price { display: block; font-size: 0.7rem; color: var(--ink-soft); margin-top: 0.1rem; }
   .empty-msg { color: var(--ink-soft); font-size: 0.88rem; padding: 1.2rem 0.4rem; text-align: center; }
 
   mark {
@@ -532,6 +533,39 @@ function mavenUnit(s) {
   return "";
 }
 
+/* Unit-price normalization: figure out a package size (qty + unit) for an
+   item so pack-priced goods can be compared as $/oz, $/lb, etc. rather than
+   just $/package. Weighable items already price per lb, so they're skipped
+   here (the sale price itself already is the unit price). */
+function normalizeSizeUnit(raw) {
+  const u = (raw || "").toLowerCase();
+  if (/^oz|ounce/.test(u)) return "oz";
+  if (/^lb|pound/.test(u)) return "lb";
+  if (/^ct|count|piece/.test(u)) return "ct";
+  return null;
+}
+function sevenMileSize(p) {
+  if (p.isWeighable) return null;
+  if (!p.weight || p.weight <= 0) return null;
+  const unit = normalizeSizeUnit(p.unit);
+  if (!unit) return null;
+  return { qty: p.weight, unit };
+}
+function mavenSize(name) {
+  const m = name.match(/(\d+(?:\.\d+)?)\s*(oz|ounces?|lbs?|pounds?|ct|count)\b/i);
+  if (!m) return null;
+  const qty = parseFloat(m[1]);
+  const unit = normalizeSizeUnit(m[2]);
+  if (!unit || !qty) return null;
+  return { qty, unit };
+}
+function unitPriceLabel(item) {
+  if (!item.size || item.unit === "lb") return null;
+  const per = item.sale / item.size.qty;
+  if (!isFinite(per) || per <= 0) return null;
+  return `$${per.toFixed(per < 1 ? 3 : 2)}/${item.size.unit}`;
+}
+
 const sevenMile = sevenMileRaw.map(p => ({
   store: "sm",
   name: p.name,
@@ -539,20 +573,26 @@ const sevenMile = sevenMileRaw.map(p => ({
   sale: p.salePrice,
   orig: p.regularPrice,
   unit: p.isWeighable ? "lb" : (p.unit || ""),
+  size: sevenMileSize(p),
   endDate: p.endDate,
   url: p.productId ? `https://www.shopsevenmilemarket.com/?catalogProduct=${p.productId}` : null
 }));
 
-const marketMaven = marketMavenRaw.map(p => ({
-  store: "mm",
-  name: p.name.replace(/\s+/g, " ").trim(),
-  category: p.category.trim(),
-  sale: p.priceNum,
-  orig: parseMavenNum(p.orig),
-  unit: mavenUnit(p.price),
-  endDate: null,
-  url: p.id ? `https://marketmavenmd.com/Baltimore/category/0/p/${p.id}/p` : null
-}));
+const marketMaven = marketMavenRaw.map(p => {
+  const name = p.name.replace(/\s+/g, " ").trim();
+  const unit = mavenUnit(p.price);
+  return {
+    store: "mm",
+    name,
+    category: p.category.trim(),
+    sale: p.priceNum,
+    orig: parseMavenNum(p.orig),
+    unit,
+    size: unit === "lb" ? null : mavenSize(name),
+    endDate: null,
+    url: p.id ? `https://marketmavenmd.com/Baltimore/category/0/p/${p.id}/p` : null
+  };
+});
 
 /* ---------------- Stats ---------------- */
 function pctOff(item) {
@@ -661,6 +701,7 @@ function cardHTML(item, q) {
   const pct = pctOff(item);
   const tag = item.url ? "a" : "div";
   const linkAttrs = item.url ? ` href="${escapeHTML(item.url)}" target="_blank" rel="noopener"` : "";
+  const unitLabel = unitPriceLabel(item);
   return `<${tag} class="item-card"${linkAttrs}>
     <div class="item-info">
       <div class="item-name">${highlight(item.name, q)}</div>
@@ -670,6 +711,7 @@ function cardHTML(item, q) {
       <span class="sale num">$${item.sale.toFixed(2)}${item.unit === "lb" ? "/lb" : ""}</span>
       ${item.orig ? `<span class="orig num">$${item.orig.toFixed(2)}${item.unit === "lb" ? "/lb" : ""}</span>` : ""}
       ${pct !== null ? `<span class="pct">${pct.toFixed(0)}% off</span>` : ""}
+      ${unitLabel ? `<span class="unit-price num">${unitLabel}</span>` : ""}
     </div>
   </${tag}>`;
 }
