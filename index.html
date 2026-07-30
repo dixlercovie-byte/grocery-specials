@@ -411,6 +411,30 @@
 
   <div id="stale-banner" class="stale-banner" hidden></div>
 
+  <section id="browser">
+    <h2 class="section-title">Browse every special</h2>
+    <p class="section-note">Search once, see both flyers filter together. Try "chicken", "salmon", "yogurt", or a category chip.</p>
+    <div class="browser-controls">
+      <input id="search" type="text" placeholder="Search either store's specials…" autocomplete="off" />
+      <select id="sort-select" aria-label="Sort order">
+        <option value="default">Sort: as listed</option>
+        <option value="discount">Sort: biggest discount first</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="result-meta" id="result-meta"></p>
+    <div class="columns">
+      <div>
+        <div class="col-head sm"><span class="dot"></span> Seven Mile Market</div>
+        <div class="card-list" id="sm-list"></div>
+      </div>
+      <div>
+        <div class="col-head mm"><span class="dot"></span> Market Maven MD</div>
+        <div class="card-list" id="mm-list"></div>
+      </div>
+    </div>
+  </section>
+
   <div class="legend">
     <div class="store-card sm">
       <p class="store-name">Seven Mile Market</p>
@@ -449,30 +473,6 @@ same cut, both stores</span></h2>
         </thead>
         <tbody id="h2h-body"></tbody>
       </table>
-    </div>
-  </section>
-
-  <section id="browser">
-    <h2 class="section-title">Browse every special</h2>
-    <p class="section-note">Search once, see both flyers filter together. Try "chicken", "salmon", "yogurt", or a category chip.</p>
-    <div class="browser-controls">
-      <input id="search" type="text" placeholder="Search either store's specials…" autocomplete="off" />
-      <select id="sort-select" aria-label="Sort order">
-        <option value="default">Sort: as listed</option>
-        <option value="discount">Sort: biggest discount first</option>
-      </select>
-    </div>
-    <div class="chips" id="chips"></div>
-    <p class="result-meta" id="result-meta"></p>
-    <div class="columns">
-      <div>
-        <div class="col-head sm"><span class="dot"></span> Seven Mile Market</div>
-        <div class="card-list" id="sm-list"></div>
-      </div>
-      <div>
-        <div class="col-head mm"><span class="dot"></span> Market Maven MD</div>
-        <div class="card-list" id="mm-list"></div>
-      </div>
     </div>
   </section>
 
