@@ -601,7 +601,10 @@ same cut, both stores</span></h2>
    to FETCH_NOTES below so the page can flag it as stale. */
 const SM_REFRESHED = "August 5, 2026";
 const MM_REFRESHED = "August 5, 2026";
-const FETCH_NOTES = [];
+const FETCH_NOTES = [
+  "Seven Mile Market's specials couldn't be refreshed this week (site fetch blocked) — showing data last updated August 5, 2026.",
+  "Market Maven MD's specials couldn't be refreshed this week (site fetch blocked) — showing data last updated August 5, 2026."
+];
 
 document.getElementById("asof").textContent = "Specials as last pulled from each store's own website.";
 document.getElementById("sm-refreshed").textContent = "Updated " + SM_REFRESHED;
